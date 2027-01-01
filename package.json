@@ -1,0 +1,7 @@
+{
+  "name": "foot-5v5",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs && cp dist/index.html index.html", "test": "node test/sim.mjs" },
+  "dependencies": { "@fontsource/barlow-condensed": "6.0.3", "esbuild": "0.28.2", "playwright-core": "1.66.1", "three": "0.188.0", "trystero": "0.27.1" }
+}
