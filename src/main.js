@@ -90,9 +90,9 @@ function startHost() {
 function backToLobby() { match = null; lobby.playing = false; for (const [i, s] of Object.entries(lobby.seats)) { s.ready = i === 'me'; if (!s.slot) [s.team, s.slot] = freeSeat(); } menuScene(); pushLobby(); excite(0); }
 function join(c) {
   code = c; mode = 'menu'; lobby = null; hostId = null; wait('Recherche du salon ' + code + '…'); const n = net = new Net(c, { msg: guestMsg, error: e => { if (e.code === 'peer-connect-failed' && !hostId) fail('La liaison directe avec ton pote est bloquée', 'Le réseau de l\'un de vous deux empêche la connexion. Essayez en Wi-Fi plutôt qu\'en 4G, ou changez de réseau.'); }, join: () => { }, leave: id => { if (id === hostId) { net?.close(); net = null; match = null; menuScene(); fail('Le salon est fermé', 'Le joueur qui avait ouvert le salon est parti.'); } } });
-  clearTimeout(join.t); join.t = setTimeout(() => { if (net === n && !hostId) fail('Salon introuvable', 'Vérifie le code, et que ton pote a toujours le salon ouvert sur son écran. Certains réseaux bloquent aussi la liaison directe.'); }, 25000);
+  clearTimeout(join.t); join.t = setTimeout(() => { if (net === n && !hostId) fail('Salon introuvable', 'Vérifie le code, et que ton pote a toujours le salon ouvert sur son écran. Certains réseaux bloquent aussi la liaison directe.'); }, 50000);
 }
-function wait(t) { const p = el('div', 'panel'); p.append(el('h2', '', t), el('p', '', 'Quelques secondes suffisent en général.')); show(true, title('EN LIGNE'), p, menu(btn('Annuler', quit))); ui.back = quit; }
+function wait(t) { const p = el('div', 'panel'); p.append(el('h2', '', t), el('p', '', 'En général, il faut de 5 à 30 secondes.')); show(true, title('EN LIGNE'), p, menu(btn('Annuler', quit))); ui.back = quit; }
 function fail(a, b) { const c = code, p = el('div', 'panel'); net?.close(); net = null; mode = 'menu'; p.append(el('h2', '', a), el('p', '', b)); show(true, title('EN LIGNE'), p, menu(btn('Réessayer', () => join(c), undefined, 'go'), btn('Retour au menu', quit))); ui.back = quit; }
 function guestMsg(k, d, id) {
   if (k === 'lob') { if (!hostId) { hostId = id; net.send('hi', { name }, id); } if (id !== hostId) return; net.self = d.you; const was = lobby?.playing; lobby = d; if (!d.playing) { if (mode === 'guest' || was) { mode = 'menu'; menuScene(); excite(0); } drawLobby(); } return; }
