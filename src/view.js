@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildStadium, ballTexture } from './stadium.js';
 import { Rig } from './player3d.js';
 import { Fx } from './fx.js';
@@ -12,21 +13,22 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v, TC = [0x3f8bff, 0xff4a4a];
 export const CAMS = ['Télé', 'Proche', 'Haute'];
 export class View {
   constructor(canvas) {
-    const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.02;
+    const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.94;
     const s = this.s = new T.Scene(); s.background = new T.Color(0x0e1730); s.fog = new T.Fog(0x16203c, 55, 110);
-    s.add(new T.HemisphereLight(0xcfe2ff, 0x4d6a3c, 1.5)); const sun = this.sun = new T.DirectionalLight(0xfff1da, 2.7); sun.position.set(-16, 30, 15); sun.castShadow = true; const c = sun.shadow.camera; c.left = -25; c.right = 25; c.top = 20; c.bottom = -20; c.near = 5; c.far = 70; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; s.add(sun); const back = new T.DirectionalLight(0x9cc4ff, 0.9); back.position.set(14, 16, -20); s.add(back);
+    const pm = new T.PMREMGenerator(r); s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; s.environmentIntensity = 0.22; pm.dispose(); s.add(new T.HemisphereLight(0xcfe2ff, 0x4d6a3c, 0.85)); const sun = this.sun = new T.DirectionalLight(0xfff1da, 2.7); sun.position.set(-16, 30, 15); sun.castShadow = true; const c = sun.shadow.camera; c.left = -24; c.right = 24; c.top = 15.5; c.bottom = -15.5; c.near = 8; c.far = 62; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2.2; s.add(sun); const back = new T.DirectionalLight(0x9cc4ff, 0.9); back.position.set(14, 16, -20); s.add(back);
     this.cam = new T.PerspectiveCamera(36, 1, 0.5, 160); this.st = buildStadium(s); this.fx = new Fx(s); this.mode = 0; this.time = 0; this.rigs = []; this.cp = new T.Vector3(0, 15, 27); this.cl = new T.Vector3(); this.shake = 0; this.q = new T.Quaternion(); this.ax = new T.Vector3();
     const b = this.ball = new T.Mesh(new T.SphereGeometry(0.17, 24, 18), new T.MeshStandardMaterial({ map: ballTexture(), roughness: 0.45 })); b.castShadow = true; s.add(b);
     const blob = document.createElement('canvas'); blob.width = blob.height = 64; const g = blob.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(0,0,0,.55)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); this.blobM = new T.MeshBasicMaterial({ map: new T.CanvasTexture(blob), transparent: true, depthWrite: false }); this.bs = new T.Mesh(new T.PlaneGeometry(0.7, 0.7), this.blobM); this.bs.rotation.x = -Math.PI / 2; s.add(this.bs);
     this.arrow = new T.Mesh(new T.ConeGeometry(0.16, 0.26, 4), new T.MeshBasicMaterial({ color: 0xffd23a, toneMapped: false })); this.arrow.rotation.x = Math.PI; s.add(this.arrow); this.setQuality(2); addEventListener('resize', () => this.size()); this.size();
   }
   setQuality(q) { // 0 léger, 1 moyen, 2 beau
-    this.quality = q; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.25, 1.75][q])); const sh = [0, 1024, 2048][q]; if (this.r.shadowMap.enabled !== !!sh) { this.r.shadowMap.enabled = !!sh; this.s.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); } this.sun.castShadow = !!sh; if (sh && this.sun.shadow.mapSize.x !== sh) { this.sun.shadow.mapSize.set(sh, sh); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
-    this.comp?.dispose(); this.comp = null; if (q === 2) { const rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }); this.comp = new EffectComposer(this.r, rt); this.comp.addPass(new RenderPass(this.s, this.cam)); this.comp.addPass(new UnrealBloomPass(new T.Vector2(256, 256), 0.32, 0.5, 0.92)); this.comp.addPass(new OutputPass()); } this.size();
+    this.quality = q; this.res = 1; const sh = [0, 1024, 3072][q]; if (this.r.shadowMap.enabled !== !!sh) { this.r.shadowMap.enabled = !!sh; this.s.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); } this.sun.castShadow = !!sh; if (sh && this.sun.shadow.mapSize.x !== sh) { this.sun.shadow.mapSize.set(sh, sh); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
+    this.comp?.dispose(); this.comp = null; if (q === 2) { const rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }); this.comp = new EffectComposer(this.r, rt); this.comp.addPass(new RenderPass(this.s, this.cam)); this.comp.addPass(new UnrealBloomPass(new T.Vector2(256, 256), 0.26, 0.45, 1.05)); this.comp.addPass(new OutputPass()); } this.size();
   }
-  size() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.comp?.setPixelRatio(this.r.getPixelRatio()); this.comp?.setSize(w, h); this.cam.aspect = w / h; this.cam.fov = clamp(36 * Math.sqrt(1.78 / (w / h)), 32, 62); this.cam.updateProjectionMatrix(); }
+  setRes(v) { this.res = v; this.size(); }
+  size() { const w = innerWidth, h = innerHeight; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, [1, 1.25, 2][this.quality ?? 2]) * (this.res || 1)); this.r.setSize(w, h, false); this.comp?.setPixelRatio(this.r.getPixelRatio()); this.comp?.setSize(w, h); this.cam.aspect = w / h; this.cam.fov = clamp(36 * Math.sqrt(1.78 / (w / h)), 32, 62); this.cam.updateProjectionMatrix(); }
   // tags : nom affiché au-dessus des joueurs humains {index: {name, you}}
-  setup(size) { for (const r of this.rigs) { this.s.remove(r.g, r.ring, r.blob); } this.rigs = []; for (let i = 0; i < size * 2; i++) { const t = i < size ? 0 : 1, r = new Rig(i % size, t); r.ring = new T.Mesh(new T.RingGeometry(0.46, 0.55, 36), new T.MeshBasicMaterial({ color: TC[t], transparent: true, depthWrite: false, toneMapped: false })); r.ring.rotation.x = -Math.PI / 2; r.blob = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), this.blobM); r.blob.rotation.x = -Math.PI / 2; this.s.add(r.g, r.ring, r.blob); this.rigs.push(r); } }
+  setup(size) { for (const r of this.rigs) { this.s.remove(r.g, r.ring, r.blob); r.dispose(); } this.rigs = []; for (let i = 0; i < size * 2; i++) { const t = i < size ? 0 : 1, r = new Rig(i % size, t); r.ring = new T.Mesh(new T.RingGeometry(0.46, 0.55, 36), new T.MeshBasicMaterial({ color: TC[t], transparent: true, depthWrite: false, toneMapped: false })); r.ring.rotation.x = -Math.PI / 2; r.blob = new T.Mesh(new T.PlaneGeometry(1.1, 1.1), this.blobM); r.blob.rotation.x = -Math.PI / 2; this.s.add(r.g, r.ring, r.blob); this.rigs.push(r); } }
   event(e, s) {
     const f = this.fx, b = s.ball, p = e.i !== undefined ? s.players[e.i] : null;
     switch (e.k) {

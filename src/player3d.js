@@ -1,5 +1,6 @@
 // Joueurs en 3D : modèle articulé simple et poses calculées (course, tir, tacle, plongeon, volée…).
 import * as T from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CHARS, ST } from './sim.js';
 const geo = {
   torso: new T.CapsuleGeometry(0.17, 0.3, 5, 14), hips: new T.CapsuleGeometry(0.155, 0.1, 4, 12), head: new T.SphereGeometry(0.125, 18, 14),
@@ -17,6 +18,12 @@ function number(n) {
   if (numTex[n]) return numTex[n]; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
   g.font = '800 112px "Barlow Condensed", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(n, 64, 70);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return numTex[n] = t;
+}
+// Fond en une seule pièce tout ce qui partage la même articulation et la même matière : moins d'appels pour la carte graphique.
+function merge(root) {
+  const groups = []; root.traverse(o => { if (o.isGroup) groups.push(o); });
+  for (const g of groups) { const by = new Map(); for (const m of g.children) if (m.isMesh) { const k = m.material.uuid + m.castShadow; by.set(k, [...(by.get(k) || []), m]); }
+    for (const l of by.values()) if (l.length > 1) { const o = new T.Mesh(mergeGeometries(l.map(m => { m.updateMatrix(); return m.geometry.clone().applyMatrix4(m.matrix); })), l[0].material); o.castShadow = l[0].castShadow; g.remove(...l); g.add(o); } }
 }
 export class Rig {
   constructor(ch, team) {
@@ -42,8 +49,9 @@ export class Rig {
     const arm = s => { const a = J(tor, 0, 0.5, s * 0.215 * big); M(a, geo.uarm, gk || ch !== 2 ? shirt : skin, 0, -0.12, 0).scale.setScalar(ch === 2 ? 1.25 : 1.05); const e = J(a, 0, -0.27, 0); M(e, geo.farm, skin, 0, -0.11, 0); M(e, geo.hand, gk ? shorts : skin, 0, -0.26, 0).scale.setScalar(gk ? 1.5 : 1); return [a, e]; };
     const leg = s => { const a = J(hips, 0, -0.04, s * 0.1); M(a, geo.thigh, skin, 0, -0.2, 0); M(a, geo.short, shorts, 0, -0.13, 0); const k = J(a, 0, -0.43, 0); M(k, geo.shin, sock, 0, -0.17, 0); const f = M(k, geo.foot, shoe, 0.055, -0.4, 0); f.rotation.z = Math.PI / 2; return [a, k]; };
     [this.aL, this.eL] = arm(-1); [this.aR, this.eR] = arm(1); [this.lL, this.kL] = leg(-1); [this.lR, this.kR] = leg(1);
-    this.phase = Math.random() * 6; this.cur = {}; this.roll = 0; this.v = 0;
+    merge(g); this.phase = Math.random() * 6; this.cur = {}; this.roll = 0; this.v = 0;
   }
+  dispose() { const k = new Set(Object.values(geo)); this.g.traverse(o => { if (o.isMesh) { if (!k.has(o.geometry)) o.geometry.dispose(); o.material.dispose(); } }); }
   // Pose : aL/aR épaule, eL/eR coude, lL/lR hanche, kL/kR genou, t buste, y hauteur, sp écart des bras, pi/ro/ya bascule du corps
   pose(p, dt, time) {
     const v = Math.hypot(p.vx, p.vz); this.v += (v - this.v) * Math.min(1, dt * 12); this.phase += this.v * dt * 1.72 + dt * 0.3; const s = Math.sin(this.phase), c = Math.cos(this.phase), r = Math.min(1, this.v / 6.5), idle = 1 - Math.min(1, this.v / 1.2);

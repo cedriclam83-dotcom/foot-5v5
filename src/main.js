@@ -141,12 +141,12 @@ function guestState(now, dt) {
 }
 let rtt = 60, lastPing = 0, ft = 0, slow = 0, prevF = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(0.1, (now - prevF) / 1000 || 0.016); prevF = now; let s = curS;
+  requestAnimationFrame(frame); const dt = Math.min(0.1, (now - prevF) / 1000 || 0.016); prevF = now; tick(); let s = curS;
   if (mode === 'guest') { s = guestState(now, dt) || null; if (s) curS = s; while (evQ.length && evQ[0].at <= now) { const e = evQ.shift().e; if (curS) onEvent(e, curS); } if (now - lastPing > 2000) { lastPing = now; net?.ping(hostId)?.then(v => { rtt = v; }).catch(() => { }); } $('net').textContent = snaps.length && now - snaps[snaps.length - 1].at > 1500 ? 'Connexion interrompue…' : rtt > 130 ? `Connexion lente (${Math.round(rtt)} ms)` : ''; }
   else if (mode !== 'menu' && curS) { s = mix(prevS, curS, clamp(acc / DT, 0, 1)); $('net').textContent = ''; } else if (mode === 'menu') read(false);
   if (!s) return; view.render(s, mode === 'menu' ? -1 : you, mode === 'solo' && paused ? 0 : dt); if (mode !== 'menu') hud(s, now, dt);
   // Baisse la qualité toute seule si l'appareil peine.
-  ft += (dt - ft) * 0.03; if (!quiet && !document.hidden && mode !== 'menu' && s.phase === PH.PLAY && ft > 1 / 42) { slow += dt; if (slow > 4 && opt.q > 0) { opt.q--; view.setQuality(opt.q); slow = 0; } } else slow = Math.max(0, slow - dt);
+  ft += (dt - ft) * 0.03; if (!quiet && !document.hidden && mode !== 'menu' && s.phase === PH.PLAY && ft > 1 / 42) { slow += dt; if (slow > 2.5) { slow = 0; if (view.res > 0.75) view.setRes(view.res - 0.15); else if (opt.q > 0) { opt.q--; view.setQuality(opt.q); } } } else slow = Math.max(0, slow - dt);
 }
 
 // ---------- Affichage tête haute ----------
@@ -189,5 +189,7 @@ function endScreen(e) {
 // ---------- Écran tactile ----------
 { const j = $('joy'); let id = null, x0, y0; j.onpointerdown = e => { id = e.pointerId; j.setPointerCapture(id); x0 = e.clientX; y0 = e.clientY - j.getBoundingClientRect().top; for (const [k, v] of [['--x', x0], ['--y', y0], ['--u', x0], ['--v', y0]]) j.style.setProperty(k, v + 'px'); }; j.onpointermove = e => { if (e.pointerId !== id) return; let x = (e.clientX - x0) / 58, y = (e.clientY - j.getBoundingClientRect().top - y0) / 58; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } touch.mx = m < 0.15 ? 0 : x; touch.mz = m < 0.15 ? 0 : y; j.style.setProperty('--u', x0 + x * 58 + 'px'); j.style.setProperty('--v', y0 + y * 58 + 'px'); }; j.onpointerup = j.onpointercancel = () => { id = null; touch.mx = touch.mz = 0; for (const k of ['--x', '--y', '--u', '--v']) j.style.removeProperty(k); };
   for (const b of document.querySelectorAll('#btns button')) { const v = +b.dataset.b; b.onpointerdown = e => { e.preventDefault(); touch.b |= v; b.classList.add('on'); b.setPointerCapture(e.pointerId); }; b.onpointerup = b.onpointercancel = () => { touch.b &= ~v; b.classList.remove('on'); }; } $('tpause').onclick = pause; }
+// Onglet caché : pause en solo seulement. En ligne, le match doit continuer pour les autres.
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'solo' && !paused && curS?.phase !== PH.END) pause(); });
 addEventListener('contextmenu', e => e.preventDefault()); addEventListener('beforeunload', () => net?.close());
 if (new URLSearchParams(location.search).has('essai') || SOLO) window.__foot = { get s() { return curS; }, get you() { return you; }, get match() { return match; }, get view() { return view; }, get mode() { return mode; }, get lobby() { return lobby; }, get snaps() { return snaps.length; }, get rtt() { return rtt; }, get ft() { return ft; } };

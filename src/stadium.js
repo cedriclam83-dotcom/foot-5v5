@@ -1,8 +1,9 @@
 // Le stade : pelouse, grillage, panneaux, tribunes et public.
 import * as T from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { L, W, GW, GH, GD } from './sim.js';
 const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
-const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
+const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
 export function buildStadium(scene) {
   const up = { t: { value: 0 }, ex: { value: 0.15 } };
   // Pelouse
@@ -13,7 +14,10 @@ export function buildStadium(scene) {
     g.strokeRect(X(-L + 0.1), Z(-W + 0.1), (L - 0.1) * 2 * PX, (W - 0.1) * 2 * PX); g.beginPath(); g.moveTo(X(0), Z(-W)); g.lineTo(X(0), Z(W)); g.stroke(); g.beginPath(); g.arc(X(0), Z(0), 3.2 * PX, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(X(0), Z(0), 0.16 * PX, 0, 7); g.fill();
     for (const s of [-1, 1]) { g.beginPath(); g.arc(X(s * L), Z(0), 6.6 * PX, 0, 7); g.save(); g.beginPath(); g.rect(X(-L), Z(-W), 2 * L * PX, 2 * W * PX); g.clip(); g.beginPath(); g.arc(X(s * L), Z(0), 6.6 * PX, 0, 7); g.stroke(); g.restore(); g.beginPath(); g.arc(X(s * (L - 7.5)), Z(0), 0.14 * PX, 0, 7); g.fill(); }
   });
-  const grass = new T.Mesh(new T.PlaneGeometry((L + M) * 2, (W + M) * 2), new T.MeshStandardMaterial({ map: tex(c), roughness: 0.95 })); grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; scene.add(grass);
+  // Brins d'herbe : petit motif répété par-dessus la pelouse, net même de près.
+  const blades = tex(cv(512, 512, g => { g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512); g.lineWidth = 1.6; for (let i = 0; i < 9000; i++) { const x = Math.random() * 512, y = Math.random() * 512, l = 5 + Math.random() * 11, k = (Math.random() - 0.5) * 7, v = 70 + Math.random() * 130 | 0; g.strokeStyle = `rgb(${v},${v},${v * 0.85 | 0})`; for (const ox of [0, x < 12 ? 512 : x > 500 ? -512 : 0]) for (const oy of [0, y < 18 ? 512 : 0]) { g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x + ox + k, y + oy - l); g.stroke(); } } }), true); blades.colorSpace = T.NoColorSpace;
+  const gm = new T.MeshStandardMaterial({ map: tex(c), roughness: 0.92, envMapIntensity: 0.35 }); gm.onBeforeCompile = s => { s.uniforms.uB = { value: blades }; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uB;').replace('#include <map_fragment>', '#include <map_fragment>\nvec2 bu=vMapUv*vec2(45.,29.);float bl=texture2D(uB,bu/1.7).r*.65+texture2D(uB,bu.yx/2.9+.37).r*.35;diffuseColor.rgb*=.3+1.16*bl;'); };
+  const grass = new T.Mesh(new T.PlaneGeometry((L + M) * 2, (W + M) * 2), gm); grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; scene.add(grass);
   const floor = new T.Mesh(new T.PlaneGeometry(160, 130), new T.MeshStandardMaterial({ color: 0x3c4250, roughness: 1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.03; floor.receiveShadow = true; scene.add(floor);
   // Muret et panneaux
   const board = tex(cv(1024, 128, (g, w, h) => { g.fillStyle = '#aab0b8'; g.fillRect(0, 0, w, h); g.fillStyle = '#1747b5'; g.fillRect(0, 16, w, 74); g.fillStyle = '#f08a24'; g.fillRect(0, 90, w, 9); g.fillStyle = '#fff'; g.font = '800 italic 58px "Barlow Condensed", sans-serif'; g.textBaseline = 'middle'; for (let i = 0; i < 4; i++) g.fillText('CITY 5', 60 + i * 256, 56); g.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 4; i++) g.fillRect(i * 256, 0, 4, h); }), true);
@@ -48,7 +52,8 @@ export function buildStadium(scene) {
   const conc = new T.MeshStandardMaterial({ color: 0x59606f, roughness: 1 }), rows = 13, seats = [];
   const stand = (len, x, z, ry) => {
     const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.updateMatrixWorld(); scene.add(g);
-    for (let r = 0; r < rows; r++) { const h = 1.5 + r * 0.62, m = new T.Mesh(new T.BoxGeometry(len, h, 0.95), conc); m.position.set(0, h / 2, -r * 0.95); g.add(m); const n = Math.floor(len / 0.66); for (let i = 0; i < n; i++) if (i % 15 !== 0) seats.push(new T.Vector3(-len / 2 + 0.5 + i * 0.66, h, -r * 0.95).applyMatrix4(g.matrixWorld), ry); }
+    const bx = []; for (let r = 0; r < rows; r++) { const h = 1.5 + r * 0.62, m = new T.BoxGeometry(len, h, 0.95); m.translate(0, h / 2, -r * 0.95); bx.push(m); const n = Math.floor(len / 0.66); for (let i = 0; i < n; i++) if (i % 15 !== 0) seats.push(new T.Vector3(-len / 2 + 0.5 + i * 0.66, h, -r * 0.95).applyMatrix4(g.matrixWorld), ry); }
+    g.add(new T.Mesh(mergeGeometries(bx), conc));
     const b = new T.Mesh(new T.PlaneGeometry(len, 1.3), ledM); b.position.set(0, 1.5 + rows * 0.62 + 1.2, -rows * 0.95); g.add(b); const back = new T.Mesh(new T.BoxGeometry(len, 13, 0.4), new T.MeshStandardMaterial({ color: 0x1a2233, roughness: 1 })); back.position.set(0, 5.5, -rows * 0.95 - 0.4); g.add(back);
   };
   stand(2 * L + 8, 0, -W - 3.4, 0); stand(2 * W + 10, -L - 4.6, 2, Math.PI / 2); stand(2 * W + 10, L + 4.6, 2, -Math.PI / 2);
