@@ -28,6 +28,7 @@ export function pollMenu(now) {
   const { b, a } = poll(), P = i => b[i] > 0.4, [x, y] = a, S = { ok: P(0), back: P(1), start: P(9), cam: P(8), up: P(12) || y < -0.55 && Math.abs(y) > Math.abs(x), down: P(13) || y > 0.55 && Math.abs(y) > Math.abs(x), left: P(14) || x < -0.55 && Math.abs(x) >= Math.abs(y), right: P(15) || x > 0.55 && Math.abs(x) >= Math.abs(y) };
   for (const n in S) { if (!S[n]) { menuHeld[n] = 0; continue; } const dir = 'updownleftright'.includes(n); if (!menuHeld[n]) { menuHeld[n] = now + 380; padMenu.on?.(n); } else if (dir && now > menuHeld[n]) { menuHeld[n] = now + 120; padMenu.on?.(n); } }
 }
+export function rumble(ms, strong = 0.6) { if (cur < 0) return; try { navigator.getGamepads()[cur]?.vibrationActuator?.playEffect('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: strong * 0.7 })?.catch?.(() => { }); } catch { } }
 let block = false; export const blockPad = () => { block = true; }; // le bouton qui valide un menu ne doit pas aussi jouer
 export function read(teamHasBall) {
   let mx = 0, mz = 0, b = tap; tap = 0; if (K.has('KeyA') || K.has('ArrowLeft')) mx--; if (K.has('KeyD') || K.has('ArrowRight')) mx++; if (K.has('KeyW') || K.has('ArrowUp')) mz--; if (K.has('KeyS') || K.has('ArrowDown')) mz++; for (const c in K2) if (K.has(c)) b |= K2[c];

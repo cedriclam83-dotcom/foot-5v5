@@ -19,18 +19,20 @@ function number(n) {
   g.font = '800 112px "Barlow Condensed", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(n, 64, 70);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return numTex[n] = t;
 }
-// Fond en une seule pièce tout ce qui partage la même articulation et la même matière : moins d'appels pour la carte graphique.
-function merge(root) {
-  const groups = []; root.traverse(o => { if (o.isGroup) groups.push(o); });
-  for (const g of groups) { const by = new Map(); for (const m of g.children) if (m.isMesh) { const k = m.material.uuid + m.castShadow; by.set(k, [...(by.get(k) || []), m]); }
-    for (const l of by.values()) if (l.length > 1) { const o = new T.Mesh(mergeGeometries(l.map(m => { m.updateMatrix(); return m.geometry.clone().applyMatrix4(m.matrix); })), l[0].material); o.castShadow = l[0].castShadow; g.remove(...l); g.add(o); } }
+// Fond tout le joueur en une seule pièce : chaque sommet garde sa couleur et suit son articulation. Un seul appel par joueur pour la carte graphique.
+function merge(root, glow) {
+  root.updateMatrixWorld(true); const bones = [], parts = [], olds = []; root.traverse(o => { if (o.isGroup) bones.push(o); });
+  bones.forEach((g, bi) => { for (const m of g.children) if (m.isMesh && !m.material.map) { m.updateMatrix(); const q = m.geometry.clone().applyMatrix4(m.matrix), n = q.attributes.position.count, c = m.material.color, e = m.material === glow ? 1 : 0, r = m.material.roughness; q.deleteAttribute('uv');
+    const F = (k, l, A, v) => { const a = new A(n * l); for (let i = 0; i < n; i++) a.set(v, i * l); q.setAttribute(k, new T.BufferAttribute(a, l)); }; F('color', 3, Float32Array, [c.r, c.g, c.b]); F('gr', 2, Float32Array, [e, r]); F('skinIndex', 4, Uint16Array, [bi, 0, 0, 0]); F('skinWeight', 4, Float32Array, [1, 0, 0, 0]); parts.push(q); olds.push(m); } });
+  const uG = { value: 0.3 }, mat = new T.MeshStandardMaterial({ vertexColors: true }); mat.onBeforeCompile = s => { s.uniforms.uG = uG; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 gr;varying vec2 vGr;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGr=gr;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vGr;uniform float uG;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=vGr.y;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vColor.rgb*vGr.x*uG;'); };
+  const o = new T.SkinnedMesh(mergeGeometries(parts), mat); for (const p of parts) p.dispose(); for (const m of olds) { m.removeFromParent(); m.material.dispose(); } o.castShadow = true; o.frustumCulled = false; root.add(o); o.bind(new T.Skeleton(bones, bones.map(() => new T.Matrix4())), new T.Matrix4()); return [o, uG];
 }
 export class Rig {
   constructor(ch, team) {
     const C = CHARS[ch], acc = new T.Color(C.col), gk = ch === 0, tm = TEAM[team];
     const skin = std(SKIN[ch], { roughness: 0.6 }), shirt = std(gk ? (team ? 0xe08a1c : 0xe9bf2a) : tm.shirt), sh2 = std(gk ? 0x35373d : tm.dark), shorts = std(gk ? 0x26282e : 0xf1efe8), sock = std(gk ? 0x26282e : tm.sock), shoe = std(acc, { roughness: 0.4 }),
       hair = std(HAIR[ch]), band = std(acc, { emissive: acc, emissiveIntensity: 0.35 }), black = std(0x0c0c10, { roughness: 0.3 });
-    this.glow = [band]; this.acc = acc; this.ch = ch;
+    this.ch = ch;
     const g = this.g = new T.Group(), body = this.body = new T.Group(), M = (par, ge, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(ge, m); o.position.set(x, y, z); o.castShadow = BIG.has(ge); par.add(o); return o; }, J = (par, x, y, z) => { const o = new T.Group(); o.position.set(x, y, z); par.add(o); return o; };
     g.add(body); const big = ch === 2 ? 1.12 : ch === 3 ? 0.95 : 1; g.scale.setScalar(1.06); this.big = big;
     const hips = this.hips = J(body, 0, 0.92, 0); M(hips, geo.hips, shorts).scale.set(0.9, 0.8, 1.1);
@@ -49,9 +51,9 @@ export class Rig {
     const arm = s => { const a = J(tor, 0, 0.5, s * 0.215 * big); M(a, geo.uarm, gk || ch !== 2 ? shirt : skin, 0, -0.12, 0).scale.setScalar(ch === 2 ? 1.25 : 1.05); const e = J(a, 0, -0.27, 0); M(e, geo.farm, skin, 0, -0.11, 0); M(e, geo.hand, gk ? shorts : skin, 0, -0.26, 0).scale.setScalar(gk ? 1.5 : 1); return [a, e]; };
     const leg = s => { const a = J(hips, 0, -0.04, s * 0.1); M(a, geo.thigh, skin, 0, -0.2, 0); M(a, geo.short, shorts, 0, -0.13, 0); const k = J(a, 0, -0.43, 0); M(k, geo.shin, sock, 0, -0.17, 0); const f = M(k, geo.foot, shoe, 0.055, -0.4, 0); f.rotation.z = Math.PI / 2; return [a, k]; };
     [this.aL, this.eL] = arm(-1); [this.aR, this.eR] = arm(1); [this.lL, this.kL] = leg(-1); [this.lR, this.kR] = leg(1);
-    merge(g); this.phase = Math.random() * 6; this.cur = {}; this.roll = 0; this.v = 0;
+    [this.skin, this.glow] = merge(g, band); this.phase = Math.random() * 6; this.cur = {}; this.roll = 0; this.v = 0;
   }
-  dispose() { const k = new Set(Object.values(geo)); this.g.traverse(o => { if (o.isMesh) { if (!k.has(o.geometry)) o.geometry.dispose(); o.material.dispose(); } }); }
+  dispose() { this.skin.skeleton.dispose(); const k = new Set(Object.values(geo)); this.g.traverse(o => { if (o.isMesh) { if (!k.has(o.geometry)) o.geometry.dispose(); o.material.dispose(); } }); }
   // Pose : aL/aR épaule, eL/eR coude, lL/lR hanche, kL/kR genou, t buste, y hauteur, sp écart des bras, pi/ro/ya bascule du corps
   pose(p, dt, time) {
     const v = Math.hypot(p.vx, p.vz); this.v += (v - this.v) * Math.min(1, dt * 12); this.phase += this.v * dt * 1.72 + dt * 0.3; const s = Math.sin(this.phase), c = Math.cos(this.phase), r = Math.min(1, this.v / 6.5), idle = 1 - Math.min(1, this.v / 1.2);
@@ -81,6 +83,6 @@ export class Rig {
     this.body.position.y = q.h + q.y; this.body.rotation.set(q.ro, 0, 0); this.hips.rotation.z = q.pi; this.tor.rotation.set(0, q.tw, q.t); this.head.rotation.z = -q.t * 0.7 + q.hd;
     this.aL.rotation.set(q.sp, 0, q.aL); this.aR.rotation.set(-q.sp, 0, q.aR); this.eL.rotation.z = q.eL; this.eR.rotation.z = q.eR;
     this.lL.rotation.set(0.05, 0, q.lL); this.lR.rotation.set(-0.05, 0, q.lR); this.kL.rotation.z = q.kL; this.kR.rotation.z = q.kR;
-    const e = p.aura > 0 || p.st === ST.CAST ? 2.4 : p.pow >= 1 ? 1 + Math.sin(time * 6) * 0.5 : 0.25; for (const m of this.glow) m.emissiveIntensity += (e - m.emissiveIntensity) * a;
+    const e = p.aura > 0 || p.st === ST.CAST ? 2.4 : p.pow >= 1 ? 1 + Math.sin(time * 6) * 0.5 : 0.25; this.glow.value += (e - this.glow.value) * a;
   }
 }

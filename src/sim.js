@@ -13,10 +13,11 @@ export const CHARS = [
   { id: 'nova', name: 'Nova', role: 'Milieu', col: '#b07cff', spd: 1.06, shot: 0.97, pow: 'Comète', cast: 1, pv: 1.22 },
 ];
 export const LEVELS = [
-  { name: 'Facile', spd: 0.88, think: 0.42, err: 1.5, press: 0.9, gk: 0.75, steal: 0.55, pow: 0.15 },
-  { name: 'Normal', spd: 0.96, think: 0.26, err: 1.0, press: 1.5, gk: 1, steal: 1, pow: 0.4 },
-  { name: 'Difficile', spd: 1.02, think: 0.15, err: 0.6, press: 2.6, gk: 1.18, steal: 1.5, pow: 0.9 },
+  { name: 'Facile', spd: 0.84, think: 0.5, err: 1.8, press: 0.75, gk: 0.68, steal: 0.42, pow: 0.12 },
+  { name: 'Normal', spd: 0.9, think: 0.38, err: 1.35, press: 0.95, gk: 0.82, steal: 0.6, pow: 0.3 },
+  { name: 'Difficile', spd: 0.96, think: 0.26, err: 0.95, press: 1.5, gk: 1, steal: 0.95, pow: 0.6 },
 ];
+const MATE = { spd: 0.94, think: 0.3, err: 1.15, press: 1.2, gk: 0.92, steal: 0.8, pow: 0.35 };
 const G = 13, hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -36,8 +37,11 @@ export function moveStep(p, mx, mz, sprint, hasBall, mul, dt) {
 
 export class Match {
   // humans : [{pid, team, slot}] avec slot de 1 à size-1 (0 = gardien, toujours l'ordinateur)
+  // Le niveau choisi règle l'adversaire. Les coéquipiers d'un humain jouent toujours au niveau normal, sinon « Facile » affaiblit aussi ton équipe.
+  lvl(t) { let a = false, b = false; for (const p of this.players) if (p.human) p.t === t ? a = true : b = true; return a && !b ? MATE : this.lv; }
   constructor({ size = 5, duration = 180, level = 1, humans = [], rnd = Math.random }) {
-    this.size = size; this.duration = duration; this.lv = LEVELS[level]; this.rnd = rnd;
+    this.size = size; this.first3 = !duration; this.duration = duration = duration || 0; // 0 : premier à 3 buts, sans chrono
+    this.lv = LEVELS[level]; this.rnd = rnd;
     this.players = []; this.inputs = new Map(); this.ctrl = new Map(); this.prev = new Map();
     for (let t = 0; t < 2; t++) for (let s = 0; s < size; s++)
       this.players.push({
@@ -111,11 +115,11 @@ export class Match {
     if (this.phase === PH.GOAL) {
       this.phT -= dt; this.anim(dt); this.ballFree(dt);
       for (const o of this.inputs.values()) o.press = o.rel = 0;
-      if (this.phT <= 0) this.golden ? this.finish() : this.time <= 0 && this.score[0] !== this.score[1] ? this.finish() : this.kickoff(1 - this.lastGoal);
+      if (this.phT <= 0) this.golden || (this.first3 && Math.max(...this.score) >= 3) ? this.finish() : !this.first3 && this.time <= 0 && this.score[0] !== this.score[1] ? this.finish() : this.kickoff(1 - this.lastGoal);
       return;
     }
-    this.time -= dt;
-    if (this.time <= 0 && !this.golden && b.shotT <= 0) {
+    this.time += this.first3 ? dt : -dt;
+    if (!this.first3 && this.time <= 0 && !this.golden && b.shotT <= 0) {
       if (this.score[0] === this.score[1]) { this.golden = true; this.ev('golden'); } else return this.finish();
     }
     if (b.owner >= 0) this.stats[this.players[b.owner].t].poss += dt;
@@ -145,7 +149,7 @@ export class Match {
   }
 
   stepPlayer(p, dt) {
-    const b = this.ball, has = b.owner === p.i, lv = p.human ? null : this.lv;
+    const b = this.ball, has = b.owner === p.i, lv = p.human ? null : this.lvl(p.t);
     p.cd -= dt; p.tcd -= dt; p.slow -= dt; p.call -= dt; p.lock -= dt;
     if (p.s) p.pow = Math.min(1, p.pow + dt * (this.led[p.t] ? 0.016 : 0.011));
     if (p.aura > 0) { p.aura -= dt; this.auraStep(p, dt); }
@@ -340,8 +344,8 @@ export class Match {
   keeperReact(t) {
     const k = this.players[t * this.size], b = this.ball, gx = -L * this.dir(t); k.tx = 0;
     if (Math.abs(b.vx) < 1 || Math.sign(b.vx) !== Math.sign(gx)) return;
-    const T = (gx - b.x) / b.vx, spd = hyp(b.vx, b.vz); k.react = 0.11 / this.lv.gk + this.rnd() * 0.09;
-    k.err = (this.rnd() + this.rnd() - 1) * (0.35 + spd * 0.028) / this.lv.gk + (b.power && this.rnd() < b.power ? 2.2 * (this.rnd() < 0.5 ? -1 : 1) : 0);
+    const T = (gx - b.x) / b.vx, spd = hyp(b.vx, b.vz); k.react = 0.11 / this.lvl(k.t).gk + this.rnd() * 0.09;
+    k.err = (this.rnd() + this.rnd() - 1) * (0.35 + spd * 0.028) / this.lvl(k.t).gk + (b.power && this.rnd() < b.power ? 2.2 * (this.rnd() < 0.5 ? -1 : 1) : 0);
     k.plan = true;
   }
   keeper(p, dt) {
@@ -370,7 +374,7 @@ export class Match {
     if (loose && hyp(p.x - b.x, p.z - b.z) < opp + 0.5 && own > 1.2) { tx = b.x; tz = b.z; }
     else { const r = b.owner >= 0 && this.players[b.owner].t !== p.t && ad < 8 ? clamp(8 - ad, 0, 2.6) + 1 : 0.9, l = hyp(dx, b.z) || 1; tx = gx + dx / l * r; tz = clamp(b.z / l * (r + 1.3), -GW + 0.5, GW - 0.5); }
     const ex = tx - p.x, ez = tz - p.z, e = hyp(ex, ez), s = Math.min(1, e / 0.5);
-    moveStep(p, e > 0.05 ? ex / e * s : 0, e > 0.05 ? ez / e * s : 0, loose, false, 0.92 * (0.8 + 0.2 * this.lv.gk), dt);
+    moveStep(p, e > 0.05 ? ex / e * s : 0, e > 0.05 ? ez / e * s : 0, loose, false, 0.92 * (0.8 + 0.2 * this.lvl(p.t).gk), dt);
     p.face = Math.atan2(b.z - p.z, b.x - p.x);
   }
 
@@ -406,7 +410,7 @@ export class Match {
     }
   }
   brain(p, has) {
-    const b = this.ball, d = this.dir(p.t), lv = this.lv, R = this.rnd, gx = L * d, o = b.owner >= 0 ? this.players[b.owner] : null;
+    const b = this.ball, d = this.dir(p.t), lv = this.lvl(p.t), R = this.rnd, gx = L * d, o = b.owner >= 0 ? this.players[b.owner] : null;
     if (has) return this.carry(p);
     if (p.pow >= 1 && R() < lv.pow * lv.think) {
       const D = hyp(b.x - p.x, b.z - p.z); if (!(o && o.t === p.t) && D < (p.ch < 3 ? 4.5 : 9) && !(o && !o.s)) { this.power(p); return; }
@@ -446,7 +450,7 @@ export class Match {
     }
   }
   carry(p) {
-    const d = this.dir(p.t), lv = this.lv, R = this.rnd, gx = L * d, dist = hyp(gx - p.x, p.z);
+    const d = this.dir(p.t), lv = this.lvl(p.t), R = this.rnd, gx = L * d, dist = hyp(gx - p.x, p.z);
     let press = 99, pq = null; for (const q of this.players) if (q.t !== p.t && q.s && q.st !== ST.STUN) { const e = hyp(q.x - p.x, q.z - p.z); if (e < press) { press = e; pq = q; } }
     const angle = Math.abs(p.z) < 9 || dist < 9, aimZ = this.rnd() * 3.6 - 1.8, open = this.lane(p.x, p.z, gx, aimZ, p.t, true);
     if (p.pow >= 1 && R() < lv.pow * 0.5) {
@@ -485,7 +489,7 @@ export class Match {
     if (gk) return;
     for (const q of this.players) if (q.t !== p.t && q.s && q.cd <= 0 && this.free(q)) {
       const D = hyp(q.x - b.x, q.z - b.z); if (D > 0.85 || p.st === ST.TRICK || this.cast) continue;
-      const rate = (q.human ? 3 : 1.7 * this.lv.steal) * (p.human ? 1 : 1.15) * (hyp(p.vx, p.vz) > 6.5 ? 1.3 : 1) * (p.lock > 0 ? 0.15 : 1) * (p.shield ? 0.25 : 1);
+      const rate = (q.human ? 3 : 1.7 * this.lvl(q.t).steal) * (p.human ? 1 : 1.15) * (hyp(p.vx, p.vz) > 6.5 ? 1.3 : 1) * (p.lock > 0 ? 0.15 : 1) * (p.shield ? 0.25 : 1);
       if (this.rnd() < rate * dt) { b.owner = -1; p.cd = 0.7; this.take(q); q.lock = 0.5; this.ev('steal', { i: q.i }); this.addStyle(q, 'Récupération', 35); return; }
     }
   }
@@ -521,7 +525,7 @@ export class Match {
           if (this.players[Math.max(0, b.last)].t === p.t && b.to !== p.i && v > 9) continue;
           const shot = b.shotT > 0 && this.players[b.last].t !== p.t;
           if (shot) { this.stats[p.t].saves++; this.ev('save', { i: p.i, x: b.x, y: b.y, z: b.z }); }
-          if (v < 21 * this.lv.gk || this.rnd() < 0.3) this.take(p);
+          if (v < 21 * this.lvl(p.t).gk || this.rnd() < 0.3) this.take(p);
           else { const s = this.dir(p.t); this.release(p, s * (4 + this.rnd() * 4), 2.5 + this.rnd() * 2, (Math.sign(dz) || 1) * (4 + this.rnd() * 5)); p.cd = 0.5; }
           return true;
         } continue;
@@ -551,11 +555,11 @@ export class Match {
   }
   goal(t) {
     const b = this.ball; this.score[t]++; this.lastGoal = t; let s = this.players[b.last]; const own = s.t !== t;
-    if (own) s = this.players.find(q => q.t === t && q.i === b.lastShot) || s; this.scorer = s.i; this.phase = PH.GOAL; this.phT = 4.2;
-    const as = !own && s.assist !== undefined && s.assistT - this.time < 6 ? s.assist : -1;
+    if (own) s = this.players.find(q => q.t === t && q.i === b.lastShot) || s; this.scorer = s.i; this.phase = PH.GOAL; this.phT = 6.2;
+    const as = !own && s.assist !== undefined && Math.abs(s.assistT - this.time) < 6 ? s.assist : -1;
     for (const p of this.players) { p.charge = -1; p.aura = 0; this.set(p, p.t === t ? ST.CHEER : ST.SAD, 0); }
     const combo = this.style[s.i].t > 0; this.cast = null; if (!own) { this.addStyle(s, b.type >= 4 ? 'But de style' : 'But', 200); if (combo) this.gain(s, 0.2); } this.players.forEach((p, i) => this.bank(i, !own && i === s.i && combo ? 2 : 1));
-    this.goals.push({ t, i: s.i, own, at: Math.round(this.duration - this.time), km: b.km || 0 });
+    this.goals.push({ t, i: s.i, own, at: Math.round(Math.abs(this.duration - this.time)), km: b.km || 0 });
     this.ev('goal', { t, i: s.i, own, as, km: b.km || 0, type: b.type, x: b.x, y: b.y, z: b.z, score: [...this.score] });
   }
 
