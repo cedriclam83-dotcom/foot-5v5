@@ -1,0 +1,13 @@
+name: Essai du lien public
+on: { push: { branches: [main], paths: [.github/workflows/lien.yml] }, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  lien:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: |
+          curl -sS -o /tmp/p.html -w 'page %{http_code}, %{size_download} octets\n' https://cedriclam83-dotcom.github.io/foot-5v5/
+          node test/internet.mjs https://cedriclam83-dotcom.github.io/foot-5v5/
