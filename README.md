@@ -1,11 +1,8 @@
 # Foot 5 contre 5
+Jeu de foot arcade dans le navigateur : https://cedriclam83-dotcom.github.io/foot-5v5/
 
-Jeu de foot arcade dans le navigateur, seul ou avec ses potes. Un joueur ouvre un salon et envoie le lien ; les autres cliquent et jouent, sans compte ni installation.
+Mode Club (saisons, classement, 22 rangs), match rapide, premier à 3 buts, entraînement, et salon en ligne par lien ou par code.
 
-- `index.html` : le jeu complet, prêt à être servi par GitHub Pages (fabriqué, ne pas modifier à la main).
-- `src/` : le code. `npm install`, puis `npm run build` refait `index.html`.
-- `npm test` : joue des matchs entiers sans affichage. `test/internet.mjs` : ouvre un salon entre deux navigateurs par Internet.
-
-Le match tourne chez le joueur qui ouvre le salon. Les navigateurs se trouvent par des relais publics (bibliothèque Trystero), puis se parlent directement. Certains réseaux d'entreprise ou mobiles bloquent cette liaison directe.
-
-Bibliothèques : Three.js et Trystero (licence MIT), police Barlow Condensed (licence OFL).
+- `index.html` et `assets/` : le jeu en ligne. `source/` : le code.
+- Reconstruire : `cd source && npm install && node build.mjs`, puis copier `source/dist/` à la racine.
+- Crédits : `LICENCES.txt`.

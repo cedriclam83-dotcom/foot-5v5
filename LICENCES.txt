@@ -1,0 +1,44 @@
+FOOT 5v5 NAVIGATEUR - CREDITS ET LICENCES
+
+Ressources reprises du jeu PC FootUE (fichier LICENCES.txt de la reference) :
+
+Icones des avatars et bannieres
+  game-icons.net (Lorc, Delapouite et contributeurs) - licence CC BY 3.0
+  https://game-icons.net - https://creativecommons.org/licenses/by/3.0/
+  Modifications : mise en couleur, fonds et effets ajoutes, puis conversion en WebP.
+
+Animations
+  Google Research Football (Apache 2.0)
+  Carnegie Mellon University Graphics Lab, mocap.cs.cmu.edu (libre)
+  Anderson Rohr, Free mocap pack 05 (libre, usage commercial autorise)
+  GameplayFootball, https://github.com/vi3itor/GameplayFootball (Apache 2.0),
+  d'apres Gameplay Football de Bastiaan Konings Schuiling.
+  Modifiees : converties pour un autre squelette, puis reechantillonnees a 30 images par seconde.
+  Texte de la licence : src/classic-assets/LICENCE-animations.txt
+
+Corps des joueurs et du public
+  MakeHuman / MPFB (CC0 1.0), d'apres les en-tetes des sources (foot_persos.py, humains.js).
+  Modifies : morphologies, tenues, allegement pour le navigateur.
+  Texte de la licence : src/classic-assets/LICENCE-corps.txt
+
+Modeles, textures et illustrations propres a FootUE
+  (dragon, betes, elements, stade, tenues, images de menu)
+  Ressources du projet de l'auteur, qui a demande leur mise en ligne le 2 janvier 2027.
+
+Sons et musiques
+  Coupes dans la version en ligne, a la demande de l'auteur : aucun fichier son n'est publie.
+
+Logos des rangs et ecussons des clubs
+  Dessins originaux, calcules par src/club.js et src/clubui.js.
+
+Non repris, volontairement
+  Animations de course du mannequin Epic (utilisables seulement dans Unreal) : remplacees par
+  celles de la version navigateur (Gameplay Football, Apache 2.0).
+  Textures d'herbe sans licence indiquee : remplacees par une herbe calculee.
+  Musique "Chevauchee" (origine inconnue) et "Coup d'envoi" (n'existe qu'en .uasset).
+
+Bibliotheques
+  Three.js (MIT), Trystero (MIT), esbuild (MIT, construction seulement),
+  meshoptimizer (MIT, conversion seulement), Playwright (Apache 2.0, tests seulement).
+Police
+  Barlow Condensed (SIL Open Font License 1.1)

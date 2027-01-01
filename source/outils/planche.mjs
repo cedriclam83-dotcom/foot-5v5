@@ -1,0 +1,2 @@
+import { sert, lance, page } from '../test/nav.mjs'; const [out, ...L] = process.argv.slice(2), s = await sert('dist'), b = await lance(), p = await page(b, { w: 1500, h: 900 });
+for (const x of L) { const [l, v] = x.split(':'); await p.goto(`${s.url}planche.html?l=${l}&vue=${v}`); await p.waitForFunction('window.pret', null, { timeout: 30000 }); await p.screenshot({ path: `${out}/planche_${l}_${v}.png` }); } console.log(p.erreurs); await b.close(); s.ferme();

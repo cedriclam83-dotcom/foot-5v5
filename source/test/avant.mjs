@@ -1,0 +1,6 @@
+import { sert, lance, page } from './nav.mjs'; const out = process.argv[2]; const s = await sert(process.argv[3] || 'dist'), b = await lance(), p = await page(b);
+await p.goto(s.url + '?essai=1'); await p.waitForSelector('.menu', { timeout: 20000 }); await p.waitForTimeout(3500); await p.screenshot({ path: out + '/avant_menu.png' });
+console.log(await p.evaluate(() => { const g = __foot.view.r.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return e && g.getParameter(e.UNMASKED_RENDERER_WEBGL); }));
+await p.click("text=contre l'ordinateur"); await p.click("text=Coup d'envoi"); await p.waitForFunction(() => __foot.match?.phase === 1, null, { timeout: 30000 }); await p.waitForTimeout(1500); await p.screenshot({ path: out + '/avant_match.png' });
+await p.evaluate(() => { const m = __foot.match, q = m.players[1]; q.x = 6; q.z = 1; m.take(q); q.pow = 1; m.power(q); }); await p.waitForFunction(() => __foot.match.ball.type === 4, null, { timeout: 15000, polling: 20 }).catch(() => console.log('pas de dragon')); await p.waitForTimeout(180); await p.screenshot({ path: out + '/avant_dragon.png' });
+console.log(await p.evaluate(() => JSON.stringify(__foot.ft)), p.erreurs); await b.close(); s.ferme();

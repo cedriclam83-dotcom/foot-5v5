@@ -1,0 +1,10 @@
+// Ouvre le jeu construit (dist) dans un vrai navigateur, passe l'écran titre et attend le menu. SOLO=1 : essaie dist/solo.html, ouvert comme un fichier.
+import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url'; import { sert, lance, page } from './nav.mjs';
+export const open = async ({ q = 0, w = 960, h = 540, ctx = {}, reglages = { size: 5, dur: 300 }, avant, titre = true } = {}) => {
+  const s = await sert('dist'), b = await lance(), p = await page(b, { q, w, h, ctx, reglages }); if (avant) await p.addInitScript(avant); await p.goto(process.env.SOLO ? pathToFileURL(resolve('dist/solo.html')).href : s.url + '?essai=1'); await p.waitForSelector('.titre', { timeout: 30000 });
+  if (titre) { await p.click('.titre'); await p.waitForSelector('.tus'); } const ko = []; let n = 0; p.verifie = (nom, v, plus = '') => { n++; console.log(v ? 'ok   ' : 'RATÉ ', nom, plus); if (!v) ko.push(nom); };
+  p.pretMatch = async (t = 'MATCH RAPIDE') => { await p.click('text=' + t); if (await p.locator('.composition-launch').count()) await p.click('.composition-launch'); await p.waitForFunction(() => __foot.match?.phase === 1, null, { timeout: 40000 }); };
+  const fini = async nom => { p.verifie('aucune erreur de page', !p.erreurs.length, p.erreurs.slice(0, 3).join(' | ')); await b.close(); s.ferme(); console.log(`${nom} : ${n - ko.length}/${n}`); process.exit(ko.length ? 1 : 0); }; return [p, fini, s, b, assert];
+};
+// Donne le ballon au joueur humain, adversaires écartés, et note ce qui lui arrive.
+export const espion = p => p.evaluate(() => { const m = __foot.match; window.log = []; const o = m.ev.bind(m); m.ev = (k, e) => { if (e?.i === __foot.you || k === 'switch' || k === 'power') log.push(k); o(k, e); }; window.donne = (pow = 0) => { const q = m.players[__foot.you]; m.cast = null; m.phase = 1; m.players.forEach(r => { if (r.t) { r.x = 15; r.st = 3; r.stT = 1; } }); q.x = 0; q.z = 0; q.st = 0; q.cd = 0; q.tcd = 0; q.stam = 1; q.pow = pow; m.take(q); log.length = 0; }; });

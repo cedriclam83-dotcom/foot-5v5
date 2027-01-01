@@ -4,13 +4,14 @@ permissions: { contents: read }
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
+    defaults: { run: { working-directory: source } }
+    env: { SANSDESSIN: '1' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: npm test
-      - run: |
-          npx --yes http-server@14 . -p 8080 -s & sleep 4
-          node test/internet.mjs http://localhost:8080/
+      - run: node build.mjs && cmp dist/index.html ../index.html
+      - run: node test/club.mjs && node test/club-ecrans.mjs
+      - run: CLUB=1 node test/internet.mjs

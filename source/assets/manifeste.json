@@ -1,0 +1,1559 @@
+{
+ "courses.geo": {
+  "octets": 14276,
+  "sha256": "0e4df401d3e1d0e6fb2fd0f728462d093073c913375022f39df01192aef6e040",
+  "sources": [
+   {
+    "chemin": "src/classic-assets/mouvements.js",
+    "sha256": "fc92f896a9be25a2a937930c46b041141ab3ae3d7b0040f15f7d40604e72c7ee"
+   },
+   {
+    "chemin": "src/classic-assets/corps.js",
+    "sha256": "2094372f53950751fd8262b55c13cf09d7e09549da596f214afc9265e72bc8b9"
+   }
+  ],
+  "note": "drib 15 images, jog 15 images, sprint 15 images, idle 76 images, walk 30 images"
+ },
+ "gestes.geo": {
+  "octets": 166372,
+  "sha256": "2af2014edb90f180f27830a01003f27f86817f54a3992c428bad637d747954b2",
+  "sources": [
+   {
+    "chemin": "Content/Python/gestes.json",
+    "sha256": "46c938c0a49fc8f74d3dd7ea33e2e4c9620b057365090a65bedb903e7dec2a60"
+   },
+   {
+    "chemin": "Content/Python/gestes2.json",
+    "sha256": "057f13c4c50e9db8ea20edef1e6233662af47dd37d387bb4970aedddedbae5f0"
+   },
+   {
+    "chemin": "Content/Python/gestes3.json",
+    "sha256": "81c6e7a6edcc67d9ddab63729c6b5b365f1f8f3cac573d9589506abe2cf84ef7"
+   }
+  ],
+  "note": "60 gestes, 30 images/s, miroirs recalculés"
+ },
+ "menu/menu_avatar0.webp": {
+  "octets": 8442,
+  "sha256": "e9d1417f05f28e56a89b9d4bf0773ba44ed890fe535a63dedb382b7cef22ef4c",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar0.png",
+    "sha256": "c5312b6cc84ab55f25a7fa4cca6a18a03241be68b2fc142d1708a7e463a7ef73"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar1.webp": {
+  "octets": 6272,
+  "sha256": "b6746d77c727904c2406678bde6b0f5e1e57024579fb1989731751af8818afc9",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar1.png",
+    "sha256": "460a2e23588c5adda099a45c26fe15f403e455d56c705cbbecc0d40c440cc8b8"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar10.webp": {
+  "octets": 7112,
+  "sha256": "350f073a830483723a6786bf49690f1a17b52121e0c62f8bb0e24d858593e558",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar10.png",
+    "sha256": "2add5d4a2bbec72e6daa3afb9e5ea461398b032879df1546968e5e26843ebf42"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar11.webp": {
+  "octets": 6552,
+  "sha256": "1d89eff3d7d62b6cec934c17f16250ece6814512cb60c3301ffb95ced16436b6",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar11.png",
+    "sha256": "50ec64e9dd77ea2c9730d202e697a8bc75f0ab17c4fb43c96f787e4d4da4e966"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar12.webp": {
+  "octets": 6942,
+  "sha256": "05f7d27c5f16676547c5754e13dd16a03f1fffd54d8fb048e0c54f0c635ad495",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar12.png",
+    "sha256": "c1ead17018149a2a5a27e71f7be596e1bbe029c6d1c3a5eeb76ab32fac742f94"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar13.webp": {
+  "octets": 8464,
+  "sha256": "90f4b888966b529478b6bc5bae1b9792970f3b3dccccf390d0c0f35cd104f710",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar13.png",
+    "sha256": "047f005a88caa32764624c4cee959884a5daf249ab27e497a54eed2e35e2536d"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar14.webp": {
+  "octets": 10108,
+  "sha256": "a8ef2d2b4f6be6e7ef0fae7f7eb3561a86bad1827b9d8b72dbe0964ee852905c",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar14.png",
+    "sha256": "d880889965ab740becdcd5c7390b4c535d136ad5cb3ea5df6071c79d1e60ac0f"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar15.webp": {
+  "octets": 8374,
+  "sha256": "bb46229e2352b9018cdc2a55234ca70beffc7ad5871defa80129df36d08f9cce",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar15.png",
+    "sha256": "6ba1898546eb82fab166b57ce8089453520482684ee25bcfe3f48d6e9509600f"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar16.webp": {
+  "octets": 9678,
+  "sha256": "c4cfca48d25de427be90b2f712a8edf5ba8e7a7c2a3d9d115dcdd1713f35601d",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar16.png",
+    "sha256": "2ab25a0f97fa3d0eed3d3e94396255179f01d7999cfa2dda6a6df6e392ad2fe9"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar17.webp": {
+  "octets": 8378,
+  "sha256": "3455cb20134d3da0701bfd80f31049b0054839e9c66bbb48048c1e42ab5b94f6",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar17.png",
+    "sha256": "4ad4e33c7bcdceffae97dec9cb055789fc510134e06319f3558508e472f83561"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar18.webp": {
+  "octets": 9938,
+  "sha256": "60a9e02aaff68c3843edb2fe2f90cf5f2ff6c307e597c5c980e2a1ec7f685d54",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar18.png",
+    "sha256": "e76c18ae57b4a1b8139ac8fac48b0cbd05594beaa47e9f6afa7b9e4deea2d332"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar19.webp": {
+  "octets": 7136,
+  "sha256": "7de867f73057498537cde513a4139bc1a2daad54b77b86db2de35d3b677b4204",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar19.png",
+    "sha256": "501ea7898f22a6d254c5aaf6db7641f2b89e77a98602ce854a7cf2e81acd01e4"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar2.webp": {
+  "octets": 7600,
+  "sha256": "49d9b5e2bd840eb4ff08b6e8c3be590ae0b08fc1e425ec187d88f2e65ad514af",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar2.png",
+    "sha256": "7c5b79e5399dbeba9ebc2b6ccaf0f841ac3c6acb1ead73d5fbe6bc2ab4866cb3"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar20.webp": {
+  "octets": 19360,
+  "sha256": "5731146e3054f8f5eeadf8aa9d86643468f30d70aedb4b013452f23b17c4aefb",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar20.png",
+    "sha256": "79cd9bea7891c73d48e344349eec18e9713bef67d2b0bbc0c0b2329275ad679e"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar21.webp": {
+  "octets": 12696,
+  "sha256": "78aada3232664a9228d9970097e364a24f8fbe46c63f96222d790046e0e9e366",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar21.png",
+    "sha256": "7a521bfa33d22a431b022201832c4d86a0b4752b604a65ca182270e599750b9d"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar22.webp": {
+  "octets": 12192,
+  "sha256": "6cd9f55ffd35dd7cd6e9aee126b03224e4abf30651d134a68e6faf526b907f6f",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar22.png",
+    "sha256": "478b6e2dcbe54ea715604cbc7407f0dedf6df438eeab2c75e90c9b88447449d7"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar23.webp": {
+  "octets": 13478,
+  "sha256": "b176311878aa8f521a7597534346b3871f0a64cffa19d233e7f3f81f3faf88f3",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar23.png",
+    "sha256": "50a527dfcc6537002871dbe58941668b2c08553b2901934337a2978b7eaaef02"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar3.webp": {
+  "octets": 9208,
+  "sha256": "90da9d1baeb63f084b421247f49ba613dbe7ddf48df05ead104452cd79b9a72b",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar3.png",
+    "sha256": "e8818f72f3931837506c38c6c2992c06c672b59ffae45fe8c05327dd90d72b3f"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar4.webp": {
+  "octets": 6264,
+  "sha256": "341f3aa16afed7da8ff439b5e86299e8e813e1263229c6bb9ac10b8e62c1ac79",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar4.png",
+    "sha256": "7d01ed5c13f5dee5c22dbe9a6df214632bf666967b56522fe1dfd5092bc873fc"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar5.webp": {
+  "octets": 15330,
+  "sha256": "c507424f87e7685db09d7dc732c5b2d1e0daac2ec0c004e1c27e8552b9cea7a6",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar5.png",
+    "sha256": "c2f512b5a19992bdb573be2a5beff94da293c0f2a3367b5d33452cbabe2032ed"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar6.webp": {
+  "octets": 7564,
+  "sha256": "af9a577a96b3edce82d2437867f46ed930e0b271f2a1d775c77909941625951a",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar6.png",
+    "sha256": "c984bcea2e380b9068991ca617c5834cbb317640f902c80be30a32c186a56b1a"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar7.webp": {
+  "octets": 8002,
+  "sha256": "ab3a9d27e91220c90dda497aaf833f32a4a5f0a3f19dd8a9c49c2a30f93ef9ec",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar7.png",
+    "sha256": "5f2125453c07a63b00f8c9f8becb350e9c411ea017437ec7c83c4c37aacc26f6"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar8.webp": {
+  "octets": 12732,
+  "sha256": "6bf98112abf64286d6e73a17eb0a10713cad8275d9ad4b4795d6f794f3065d75",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar8.png",
+    "sha256": "e3d6c430149c86b8d5d6d2c2e4676ae47073294ab5c4879bca23a4d4cd2df487"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_avatar9.webp": {
+  "octets": 10274,
+  "sha256": "2678637f52c44467746620ac7ec45dfc18fc11cc56603606fe4e6b6c1150d555",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_avatar9.png",
+    "sha256": "16156fc0e17ef6efdc3996f630f6b1f0d679e70635901b8f24d8a666ce970ff6"
+   }
+  ],
+  "note": "256 x 256"
+ },
+ "menu/menu_ban0.webp": {
+  "octets": 39762,
+  "sha256": "21a95ae2170fdc0782e1fe9a57076c5d82e1d0a2b6e1ebc5c2c3edcfa571acbd",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban0.png",
+    "sha256": "ebd7d1246f5ea9069f1aaf564086d922346df91330995e43be2a41e3cabbe607"
+   }
+  ],
+  "note": "960 x 240 (source 1024)"
+ },
+ "menu/menu_ban1.webp": {
+  "octets": 32232,
+  "sha256": "fe257d997302682e3f3eddc341844ac45dc3d1d73958b8f479869b0b994a0281",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban1.png",
+    "sha256": "7e65c328fee6b4376b75b012dfd007bea75598657d339e182866d1463ebec002"
+   }
+  ],
+  "note": "960 x 240 (source 1024)"
+ },
+ "menu/menu_ban10.webp": {
+  "octets": 7116,
+  "sha256": "e3b45ee609c8e20cae8ad769eebabae25a44e2c0d54b0e74b81b62a5498e007b",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban10.png",
+    "sha256": "65bbe21c62f04fcd76e6d598684eac4dd76161ff822fbcf29d49b4600df801e3"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban11.webp": {
+  "octets": 8218,
+  "sha256": "537b0f5b07b411e87e68ead372749f0c6cb0e049985ccbc874b8b88ae3e1f189",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban11.png",
+    "sha256": "467a0b0d397f9207ea068b0107b0a4c56eddfce5dd48958b24fef93b849b4978"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban12.webp": {
+  "octets": 11406,
+  "sha256": "d29b5732a4cfb57541a1bbf6569c20104058514c2cc8a2e5df543495a9a1aec9",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban12.png",
+    "sha256": "30827ec30e5f9a30f8d17ce8c87d101d636a34cf7d1dc065d29d0025f2bbc4b0"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban13.webp": {
+  "octets": 10344,
+  "sha256": "1048ec7d2f1a1d3555b2475b1d76c5780d9511644245677036128fb58498250b",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban13.png",
+    "sha256": "ceb451d69d4161e3ba03f1ad138df0a85c8c148b08cde3548f40748a2ce9f045"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban14.webp": {
+  "octets": 10556,
+  "sha256": "cf0d56e713cccc6b345bc2b9bb709e776e36dc9c9671602a95605872807ae908",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban14.png",
+    "sha256": "9209fc15bfc92a0c60c730f6d309dea75fbec107612fad948e5d5edd766a136a"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban15.webp": {
+  "octets": 8378,
+  "sha256": "223cdd01bc367fd65af235030e41c1557ba8b3b9e6c6549b4777e3fac10285d7",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban15.png",
+    "sha256": "fe7c8c196753fba3108e7f23786949104f6fc279a2fd9a70f92f685777614474"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban16.webp": {
+  "octets": 9124,
+  "sha256": "0d9ecb9700fdbc50fa8226a19889fedb8e63c7fa4063b4ee138fd7143d85d87c",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban16.png",
+    "sha256": "875f75a75d92a1dfd334d172633a781485d8a9aa1a5334de2e333d9ff0ecc9c5"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban17.webp": {
+  "octets": 10706,
+  "sha256": "81812d74022d8b1e0aef7f8a9c8789c87d6cf8c9195d8214f8a8d1b041f4b748",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban17.png",
+    "sha256": "b04d6701f8f4586cebec2c850c7e2b72ca81341aa90148afdcac089b27b47e3b"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban2.webp": {
+  "octets": 34194,
+  "sha256": "1c0ff3a213fd14acc6fd5d045c66e941c9b033798461ede9cf8240823ccf7859",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban2.png",
+    "sha256": "3932098263a465b5fcdab4ad8c9aec6f68b955e3777a51cf0ebca9d76b8e0cd7"
+   }
+  ],
+  "note": "960 x 240 (source 1024)"
+ },
+ "menu/menu_ban3.webp": {
+  "octets": 45268,
+  "sha256": "80bb7c0e9136955b91607def53cf16942462c5fa29793806f955c21d8410ef72",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban3.png",
+    "sha256": "b4ded528c05fb223d2ee400d41fb0c9539ef0c81b8baab5cea07d71eea5690cc"
+   }
+  ],
+  "note": "960 x 240 (source 1024)"
+ },
+ "menu/menu_ban4.webp": {
+  "octets": 7002,
+  "sha256": "3634f05db3392c286354b6b668c80905eadf7dfccd1559e4e4946f42fc7001cc",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban4.png",
+    "sha256": "2711c62fdc90967008b08cbb795481cec07e0308852b45633a99db390b3878c7"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban5.webp": {
+  "octets": 7016,
+  "sha256": "e21b52274238acf67f24bf31bad4d08f70ff4eb9b4ec114588c3c4c10665591d",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban5.png",
+    "sha256": "cbff9bf5f969a4dfbc57d676c0c7ea59880b74009321316e2303ead389c512f5"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban6.webp": {
+  "octets": 23736,
+  "sha256": "58f9cb764d96cc742e729da56a890713af7f5f72e4be6ac933f9791c0ba3cab9",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban6.png",
+    "sha256": "faab2984ccad31b884433da0bdbdf320273c9ca98eb6925ab59727028d89ead5"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban7.webp": {
+  "octets": 9024,
+  "sha256": "caeba8c78326882c6adccba1ca2162533626524ec43a01c64e6f3894e19e345c",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban7.png",
+    "sha256": "8bad6d2360f5522fc66565facdb4f05710574d1533947b77b4e1425e2756de98"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban8.webp": {
+  "octets": 13400,
+  "sha256": "d59ccc2bc878063ad94b26838bd3a390c08d521b739f49c2205f9f2ab579e2f0",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban8.png",
+    "sha256": "50c1fdc38a588b8e03ba4d48b3498b9a32b22d38970f36185a578bc798ee5d6f"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_ban9.webp": {
+  "octets": 25534,
+  "sha256": "d775681fa8d2163e48f3cbb880ff901d6fc8123a6be69e7afb5102afe0d877e9",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_ban9.png",
+    "sha256": "2374cb898cb53abc68d9653abdfd874a064cdec5240f9cf7d29180d9572c6074"
+   }
+  ],
+  "note": "960 x 180 (source 1024)"
+ },
+ "menu/menu_classe.webp": {
+  "octets": 20316,
+  "sha256": "66fd0e62ba87e8b005a5c591231bda7cccbcb17a25f77fa33c679a84c9c23d4f",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_classe.png",
+    "sha256": "2e1dff1c666986680314caac1f4098ca49f1cc128eb9039cb380ea49e8847ab3"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "menu/menu_embleme1.webp": {
+  "octets": 86204,
+  "sha256": "3f7241a17903b442dec693a81484fdf50b14d3b9bb0509447c061fb57ac44582",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_embleme1.png",
+    "sha256": "6ece63f60866a8463702d250cce24abb6822e8395aed909f787bf85e85cbf8d1"
+   }
+  ],
+  "note": "896 x 512"
+ },
+ "menu/menu_embleme2.webp": {
+  "octets": 61420,
+  "sha256": "769b401153dd7faa37cd20a4761aa38a38a148a3fcea5a5c0d245b1b2b41ec7d",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_embleme2.png",
+    "sha256": "638b22434a5f480bf2a3ca0e0dd00697223f7ecdbfe57d2906f70f2b2d99f5cf"
+   }
+  ],
+  "note": "896 x 512"
+ },
+ "menu/menu_embleme3.webp": {
+  "octets": 74096,
+  "sha256": "02f19fbf6171f974c1b287bf77629bcb54923430b576dcbbce99755293eba261",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_embleme3.png",
+    "sha256": "64fb16ad7b343531cf72fda4a4e5c32a1628248503fe8de4a9dfe59cbe9a01a5"
+   }
+  ],
+  "note": "896 x 512"
+ },
+ "menu/menu_embleme4.webp": {
+  "octets": 72278,
+  "sha256": "93e70c15cc3123acce8bb407516457a0de00b5570cd2811c53edbb9afdecb665",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_embleme4.png",
+    "sha256": "aa855f47b56e255bc91e042a4a343bcd6265d84df8eafa01c3aaacfb57fbc81d"
+   }
+  ],
+  "note": "896 x 512"
+ },
+ "menu/menu_entrainement.webp": {
+  "octets": 30116,
+  "sha256": "caef3e1b6b8b1bc6e05b19775e5557854f31f78783d3f0f89e337dd9ddd45244",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_entrainement.png",
+    "sha256": "2007d3487d54cb6acf41771185878789cfd51b9989e9a540a6f609844f3efa50"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "menu/menu_perso.webp": {
+  "octets": 29258,
+  "sha256": "0afb8d788f208be848b2c6860ade3c1498ee05620af0903684679751b1ae2270",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_perso.png",
+    "sha256": "6285d7e540e06b2127be54c6ead4f081a29498c9090250158f141b0105df7693"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "menu/menu_potes.webp": {
+  "octets": 40930,
+  "sha256": "fb093a31738ef682466ab8a5d233506465e2b40ea1fc3fac9c62fde85a91bc38",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_potes.png",
+    "sha256": "83e89e2be7d7bbd9a9e7cda8be2c46df7b0a98fa26488522dfc9139cf94da083"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "menu/menu_rapide.webp": {
+  "octets": 44298,
+  "sha256": "0f4076de1f79f2d8e88e381937f0b655f56e5ae0fe909402f8d60ce035fe3b95",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_rapide.png",
+    "sha256": "dfe09886ac3691971d790088c893e767caac6953356f1983ab4a4f2b22408355"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "menu/menu_titre.webp": {
+  "octets": 240956,
+  "sha256": "a7b4e8837a77f0e39630995932bf9a533284f23b104e27220e5b190926bf6b97",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_titre.png",
+    "sha256": "b773326344cec0abbb31adff2dc3e085e759576668cf94a7e3195732ca5edd1b"
+   }
+  ],
+  "note": "1920 x 823 (source 2048)"
+ },
+ "menu/menu_trois.webp": {
+  "octets": 71224,
+  "sha256": "a4ee878d3b9aec0477dfbe69b359ba552c66992a4809b8f674ac3120f6f84a52",
+  "sources": [
+   {
+    "chemin": "Import/menu/menu_trois.png",
+    "sha256": "0343012ce66e2c6729ea87f1437a63fe9a27e36f2b71e1be813588b8f5079939"
+   }
+  ],
+  "note": "960 x 600"
+ },
+ "modeles/betes.geo": {
+  "octets": 1805388,
+  "sha256": "9c8b7e203dbb2e4d59c8ca25f71f3690d8e89ee1a1f1bfa30286f3bf64f34acb",
+  "sources": [
+   {
+    "chemin": "Import/betes/betes.json",
+    "sha256": "77a29b7ba01c9913710c833b24a48ff1f130ae61b20b58753034b91e7b0be8cf"
+   }
+  ],
+  "note": "7 pièces, 309820 triangles, cm vers m"
+ },
+ "modeles/dragon.geo": {
+  "octets": 92596,
+  "sha256": "3d334d5ac3c30bd105700a8fc5e6765c1c0d62265f57e8257a5d7bfe44f7683d",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon.json",
+    "sha256": "141240c6d5a251ad04958b0cb797ed4724ae23450abd892782144954f0b23b02"
+   }
+  ],
+  "note": "4 pièces, 49708 triangles, cm vers m"
+ },
+ "modeles/elements.geo": {
+  "octets": 429696,
+  "sha256": "eabbccee0de49cdbb88af3128ba4d6b821647c34a629809ccac0ac84412a4cb8",
+  "sources": [
+   {
+    "chemin": "Import/elem/elem.json",
+    "sha256": "02e373789f4a05cf89666bab31ad8406d355cfcb4277161bb00bfc9dd6ee6830"
+   }
+  ],
+  "note": "11 pièces, 69594 triangles, cm vers m"
+ },
+ "modeles/perso_gardien.geo": {
+  "octets": 399853,
+  "sha256": "fff112a05c1543d9d35bccf949f54e0a644dea883afa3c6734a3cc1fc00a0dc4",
+  "sources": [
+   {
+    "chemin": "Import/gardien.json",
+    "sha256": "9e104e69cf5b900ae446f113c168271cb73ca9d8e4b5bd72b55a59f068f0d758"
+   }
+  ],
+  "note": "corps en tenue, 2 niveaux de détail, 2677 combinaisons de poids"
+ },
+ "modeles/perso_granit.geo": {
+  "octets": 428959,
+  "sha256": "263aa5e60013137dd66610e6272e58b6631e09f825f4bec97ac87add75f09bb1",
+  "sources": [
+   {
+    "chemin": "Import/granit.json",
+    "sha256": "5403d9d8a5a0174c7ee1024f5d8883c5bceb42c4d486a47c9c375f1d8cf61725"
+   }
+  ],
+  "note": "corps en tenue, 2 niveaux de détail, 3120 combinaisons de poids"
+ },
+ "modeles/perso_magma.geo": {
+  "octets": 407342,
+  "sha256": "1404ad86fe52877446f6ac9212c34c62bf2f091072e7200ced9d016132299c33",
+  "sources": [
+   {
+    "chemin": "Import/magma.json",
+    "sha256": "bad0d2a408adb47b1614c435623f793b17c2ee81be1f7e15e314ac39bdde608b"
+   }
+  ],
+  "note": "corps en tenue, 2 niveaux de détail, 2746 combinaisons de poids"
+ },
+ "modeles/perso_nova.geo": {
+  "octets": 398597,
+  "sha256": "51b4d1d0e18e1e387f3fddb834130688d0e253a2e16784de96071868344c1042",
+  "sources": [
+   {
+    "chemin": "Import/nova.json",
+    "sha256": "df46cbdf52a06bc44ed97054d85d02c0c3d23462282d275bacb5c8d32d85309f"
+   }
+  ],
+  "note": "corps en tenue, 2 niveaux de détail, 2645 combinaisons de poids"
+ },
+ "modeles/perso_volt.geo": {
+  "octets": 401849,
+  "sha256": "21c4266a049b0189f2417a8eae652c68172197386082a11c9c6eee5d5fa3438f",
+  "sources": [
+   {
+    "chemin": "Import/volt.json",
+    "sha256": "aceac518513814e880c82b5d517eb49c5f4c1704156c1af77244414626fdfbd4"
+   }
+  ],
+  "note": "corps en tenue, 2 niveaux de détail, 2657 combinaisons de poids"
+ },
+ "modeles/public.geo": {
+  "octets": 82352,
+  "sha256": "01a68e22b7fc13014644762a1f290e03c5130e1b166941d83833a59acf600a8a",
+  "sources": [
+   {
+    "chemin": "Content/Python/foot_public.py",
+    "sha256": "eabcdab62fa78abfcd90fdd534bc06b11495359785f6f721b0bf6099487e6720"
+   },
+   {
+    "chemin": "assets/modeles/perso_magma.geo",
+    "sha256": "1404ad86fe52877446f6ac9212c34c62bf2f091072e7200ced9d016132299c33"
+   },
+   {
+    "chemin": "assets/modeles/perso_nova.geo",
+    "sha256": "51b4d1d0e18e1e387f3fddb834130688d0e253a2e16784de96071868344c1042"
+   },
+   {
+    "chemin": "assets/modeles/perso_volt.geo",
+    "sha256": "21c4266a049b0189f2417a8eae652c68172197386082a11c9c6eee5d5fa3438f"
+   },
+   {
+    "chemin": "assets/modeles/perso_gardien.geo",
+    "sha256": "fff112a05c1543d9d35bccf949f54e0a644dea883afa3c6734a3cc1fc00a0dc4"
+   }
+  ],
+  "note": "24 pièces, 7663 triangles, cm vers m"
+ },
+ "modeles/squelette.json": {
+  "octets": 2558,
+  "sha256": "d3f6430d20a1eb2a2034d5457d62fe7b4f6749cf154b8f2f46866a9d74f904af",
+  "sources": [
+   {
+    "chemin": "Content/Characters/Mannequins/Meshes/SK_Mannequin.uasset",
+    "sha256": "22029d47455f24471195b26a0e04a1e1389f27d6a924e88c9f46a0f600c9a530"
+   }
+  ],
+  "note": "26 os, pose de repos mondiale, mètres"
+ },
+ "modeles/stade.geo": {
+  "octets": 14564,
+  "sha256": "36de9c6ec5b414a2d61fd76d210f064ed36f3ef3c82f5eb9d104b736f4fbd62f",
+  "sources": [
+   {
+    "chemin": "Import/stade/stade.json",
+    "sha256": "9347c142e6f12815fa7ffcdc1c00c105d59f3f4d73d9913917e42729a01c3fe3"
+   }
+  ],
+  "note": "8 pièces, 51080 triangles, cm vers m"
+ },
+ "persos/matiere_gardien.webp": {
+  "octets": 1036,
+  "sha256": "d9649dbd48c69fa0f950ae207c2119bfffef138b49a54e0769b5493ea9b0f0f5",
+  "sources": [
+   {
+    "chemin": "Import/matiere_gardien.jpg",
+    "sha256": "c905cc1adf0640e5a1ffd4ed001b8d3692aebea6ab9ade3df12a83493bfca507"
+   }
+  ],
+  "note": "512 x 512 (source 2048)"
+ },
+ "persos/matiere_granit.webp": {
+  "octets": 56500,
+  "sha256": "398b4ee5ce4dd9aeb9e1b151be454a552998e2eeb652d8a795b1838092aeb586",
+  "sources": [
+   {
+    "chemin": "Import/matiere_granit.jpg",
+    "sha256": "a5ce91f5d494e4e9621ab17237581e5ac283196ccdcced3428f71d4e3bca2a60"
+   }
+  ],
+  "note": "512 x 512 (source 2048)"
+ },
+ "persos/matiere_magma.webp": {
+  "octets": 30534,
+  "sha256": "baa9c8e8798f003df6c6782ffdcf61dc0b5f4fc3d7aef5bb80b2754c7e0b803c",
+  "sources": [
+   {
+    "chemin": "Import/matiere_magma.jpg",
+    "sha256": "524c28f56ca38272d094daac9a5f67a4cac1fa5c5aab9fd39837aa8862d1c527"
+   }
+  ],
+  "note": "512 x 512 (source 2048)"
+ },
+ "persos/matiere_nova.webp": {
+  "octets": 24904,
+  "sha256": "fe2adba659c7bd6450a3bee63130f67d893bb0a8bcd8bdfb46a9ceb63dd62ff7",
+  "sources": [
+   {
+    "chemin": "Import/matiere_nova.jpg",
+    "sha256": "97cb69401adea3c191d3af4e62217a7ae23a8d079dfe3b4e33636fdb485ee8c5"
+   }
+  ],
+  "note": "512 x 512 (source 2048)"
+ },
+ "persos/matiere_volt.webp": {
+  "octets": 48442,
+  "sha256": "869fb402ba6108fdecc9a3058fd81a73ac221725b1e082db47c5fd2ce604650d",
+  "sources": [
+   {
+    "chemin": "Import/matiere_volt.jpg",
+    "sha256": "e2238f2b68082e971583e95b30455dfd0659e9f88f808e051ae5b2627b7ed640"
+   }
+  ],
+  "note": "512 x 512 (source 2048)"
+ },
+ "persos/normale_gardien.webp": {
+  "octets": 38884,
+  "sha256": "c81ee45ff6695b19b332aa6200112711a1b4dee037c60224c626757f62fd11de",
+  "sources": [
+   {
+    "chemin": "Import/normale_gardien.jpg",
+    "sha256": "fad7751857af08cbf6c9b7e82c5493b24c9858c57737388ff53af1bd7fb1959f"
+   }
+  ],
+  "note": "1024 x 1024 (source 4096)"
+ },
+ "persos/normale_granit.webp": {
+  "octets": 127956,
+  "sha256": "5eaf3656014d08159486e4bcacf06dc31f5dd49b90a90c487ac0b37867d94d22",
+  "sources": [
+   {
+    "chemin": "Import/normale_granit.jpg",
+    "sha256": "b138ad7b7a896d5a32f55bf29705876b2ba7c3e0632617329345bf41e4f5da13"
+   }
+  ],
+  "note": "1024 x 1024 (source 4096)"
+ },
+ "persos/normale_magma.webp": {
+  "octets": 110010,
+  "sha256": "31cf18557f625f9555c3eecdd7f67adef71ce4d08add5dfac8cb2f6c24c9b98e",
+  "sources": [
+   {
+    "chemin": "Import/normale_magma.jpg",
+    "sha256": "1ad56d7b24dbff3bc94bd209da20fe2f96fb849064822e85d088a24f40a0433f"
+   }
+  ],
+  "note": "1024 x 1024 (source 4096)"
+ },
+ "persos/normale_nova.webp": {
+  "octets": 41678,
+  "sha256": "7b341d273543a6e0a90f5fe843e27365fbfc2e18cf10743e07bd2b6bbd06b15a",
+  "sources": [
+   {
+    "chemin": "Import/normale_nova.jpg",
+    "sha256": "f08a37d40808bf3a8d999d2b8bf855739b622280d88296e156c79aeab99a5de3"
+   }
+  ],
+  "note": "1024 x 1024 (source 4096)"
+ },
+ "persos/normale_volt.webp": {
+  "octets": 48632,
+  "sha256": "31317d7517e5f4d949932eb6eafb1efd7b0720cda6dabfcf777b8e87606de7c0",
+  "sources": [
+   {
+    "chemin": "Import/normale_volt.jpg",
+    "sha256": "559fbbe67bcb8c6ca9e307b82492971d2534e8e60854764e7214e5574fb1e975"
+   }
+  ],
+  "note": "1024 x 1024 (source 4096)"
+ },
+ "persos/peau_gardien.webp": {
+  "octets": 365620,
+  "sha256": "4e45a2d01315a410458a22d29261e5273f8a8021a4e409c73fc657a754f06b32",
+  "sources": [
+   {
+    "chemin": "Import/peau_gardien.jpg",
+    "sha256": "8cffc72331ab02ac13176fed08c7ef050ba63c5980a6dade988edf4379f2ef88"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_gardien_1.webp": {
+  "octets": 365968,
+  "sha256": "095092bcd7529ea9dfb16b37165930adfadd228cf39dfd0cc45bddcbead5dbfb",
+  "sources": [
+   {
+    "chemin": "Import/peau_gardien_1.jpg",
+    "sha256": "290c5b3f0db10a7b678cdecf1064f570a42d5a1d5f9321e1c8662df21c7b13a4"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_gardien_1_p.webp": {
+  "octets": 117266,
+  "sha256": "3d5bf9b00aefaf876b09ebe6f56c6b333a79de99bc0999dd99e539d4a970c8e6",
+  "sources": [
+   {
+    "chemin": "Import/peau_gardien_1.jpg",
+    "sha256": "290c5b3f0db10a7b678cdecf1064f570a42d5a1d5f9321e1c8662df21c7b13a4"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_gardien_p.webp": {
+  "octets": 117118,
+  "sha256": "90256278517f2b4ac0264f3f45d2dd3578ac24c2b9a93516c0fe4a25967d959f",
+  "sources": [
+   {
+    "chemin": "Import/peau_gardien.jpg",
+    "sha256": "8cffc72331ab02ac13176fed08c7ef050ba63c5980a6dade988edf4379f2ef88"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_granit.webp": {
+  "octets": 526520,
+  "sha256": "fba60a3310e0ecd6196acf7d0ecf9edd164de0ba930748d2fd25edc70f44c8bd",
+  "sources": [
+   {
+    "chemin": "Import/peau_granit.jpg",
+    "sha256": "63cd5cd4eea05595f1e491d6a171bc00ac67febf0cda89722d138e110ea8e539"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_granit_1.webp": {
+  "octets": 520944,
+  "sha256": "f413a7935d5bcfdf54179ba3b8f730a07bb5d4914c862a063a7a71fbfbbd241e",
+  "sources": [
+   {
+    "chemin": "Import/peau_granit_1.jpg",
+    "sha256": "b81bcfa5cff12c05b0e528d53315bcfe97d898c122fade50546f2f3b5b1c5921"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_granit_1_p.webp": {
+  "octets": 137612,
+  "sha256": "39b72958f5f701b083e31438469f0850772cfc127aeaa853cddcec0840441a41",
+  "sources": [
+   {
+    "chemin": "Import/peau_granit_1.jpg",
+    "sha256": "b81bcfa5cff12c05b0e528d53315bcfe97d898c122fade50546f2f3b5b1c5921"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_granit_p.webp": {
+  "octets": 139462,
+  "sha256": "59b0cfaa9384f42c134a6aea0c2c396f58d4efa20599906ec6d05fd146cc9258",
+  "sources": [
+   {
+    "chemin": "Import/peau_granit.jpg",
+    "sha256": "63cd5cd4eea05595f1e491d6a171bc00ac67febf0cda89722d138e110ea8e539"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_magma.webp": {
+  "octets": 533224,
+  "sha256": "b10d6ac6e6b32569f434b6f5d915c755d9db947dc4ecf8bb810d889c07d0ac34",
+  "sources": [
+   {
+    "chemin": "Import/peau_magma.jpg",
+    "sha256": "0baaa266660ca35f160771948fbc16f7663013b5fa61726f27fb271a96944e90"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_magma_1.webp": {
+  "octets": 521570,
+  "sha256": "8fa12fb34f12e530e89ac4a221b612ec16d834cfdb94583862a807acc33acf96",
+  "sources": [
+   {
+    "chemin": "Import/peau_magma_1.jpg",
+    "sha256": "33372a175f5fbe8ad2cee6e734b9e83886c41e17f13c51d71d1fac3c32dd682b"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_magma_1_p.webp": {
+  "octets": 130442,
+  "sha256": "36f321a496d8aa5a66fc299c3c84b08827d078e5502ec64936c230114062729a",
+  "sources": [
+   {
+    "chemin": "Import/peau_magma_1.jpg",
+    "sha256": "33372a175f5fbe8ad2cee6e734b9e83886c41e17f13c51d71d1fac3c32dd682b"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_magma_p.webp": {
+  "octets": 144144,
+  "sha256": "9e2dc83e3d9f4bd0e46e4ed074373ababc05b2746bbd082dc1263910eac3c402",
+  "sources": [
+   {
+    "chemin": "Import/peau_magma.jpg",
+    "sha256": "0baaa266660ca35f160771948fbc16f7663013b5fa61726f27fb271a96944e90"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_nova.webp": {
+  "octets": 345590,
+  "sha256": "fffd46ba4d58c02ecdf4c3ce68eaed5d45c4202c43709c183ab1eac29e5edf63",
+  "sources": [
+   {
+    "chemin": "Import/peau_nova.jpg",
+    "sha256": "8f2a24d61ca335a4bbbdb655a80fb2ee27831faee47354fab361bd283a6e7cdc"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_nova_1.webp": {
+  "octets": 358016,
+  "sha256": "9395e4d626f33282536d73c25e34fc08b5035da348383b560bd129b8759f5033",
+  "sources": [
+   {
+    "chemin": "Import/peau_nova_1.jpg",
+    "sha256": "0f145ac90c6795016f2634fca0c50ed591ef1892e339321283e829e423f6f3b0"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_nova_1_p.webp": {
+  "octets": 112032,
+  "sha256": "cf10cc64914d9fc6a4700896d511bf097f6ac9e9e58dc850f083fc96f8139057",
+  "sources": [
+   {
+    "chemin": "Import/peau_nova_1.jpg",
+    "sha256": "0f145ac90c6795016f2634fca0c50ed591ef1892e339321283e829e423f6f3b0"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_nova_p.webp": {
+  "octets": 106996,
+  "sha256": "2238abc2b948585ebf6f254d60eb33463433ff1b34c1ab97f7427bf9bd47a31d",
+  "sources": [
+   {
+    "chemin": "Import/peau_nova.jpg",
+    "sha256": "8f2a24d61ca335a4bbbdb655a80fb2ee27831faee47354fab361bd283a6e7cdc"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_volt.webp": {
+  "octets": 392332,
+  "sha256": "ef60de23dca8b33f664c3d7babe9e6c4e4fe19395b66128385e693496d31b3a6",
+  "sources": [
+   {
+    "chemin": "Import/peau_volt.jpg",
+    "sha256": "f36735498f5ba6b4a97c7990e791a0e164729e17e12701551aa96ea8b2dc9ced"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_volt_1.webp": {
+  "octets": 399476,
+  "sha256": "06e5aa1ef9c8a52db1699f0200de7a58177526e265f2ac931471fc7da78039f6",
+  "sources": [
+   {
+    "chemin": "Import/peau_volt_1.jpg",
+    "sha256": "e3d516a4cbd4577785c065172f27949702b0b2220f1fe2130d04df7b4b2c3152"
+   }
+  ],
+  "note": "2048 x 2048 (source 4096)"
+ },
+ "persos/peau_volt_1_p.webp": {
+  "octets": 123130,
+  "sha256": "e10bc3fb2c917b72d1a9d3c0f44ad58dd3f489566630cf48852fd4cb2cdda32e",
+  "sources": [
+   {
+    "chemin": "Import/peau_volt_1.jpg",
+    "sha256": "e3d516a4cbd4577785c065172f27949702b0b2220f1fe2130d04df7b4b2c3152"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/peau_volt_p.webp": {
+  "octets": 121602,
+  "sha256": "0134a10e539426d567b657e63479461341b689ccee8ae2b0fbd1f6b4b3c5905e",
+  "sources": [
+   {
+    "chemin": "Import/peau_volt.jpg",
+    "sha256": "f36735498f5ba6b4a97c7990e791a0e164729e17e12701551aa96ea8b2dc9ced"
+   }
+  ],
+  "note": "768 x 768 (source 4096)"
+ },
+ "persos/pouvoir_gardien.webp": {
+  "octets": 2408,
+  "sha256": "c75db0607c6ffc0598ffb5da86460cbdeb94e9fc3e8e6a5a520ad70be415037d",
+  "sources": [
+   {
+    "chemin": "Import/pouvoir_gardien.jpg",
+    "sha256": "d391fce5785d07570456c25d30e736672e6f3f8098cdcc703305ad534bec75a1"
+   }
+  ],
+  "note": "1024 x 1024 (source 2048)"
+ },
+ "persos/pouvoir_granit.webp": {
+  "octets": 116684,
+  "sha256": "9c6ea5de4e63be7e70f13768c5a210ca00f8128c812037516047b53a7a9757c9",
+  "sources": [
+   {
+    "chemin": "Import/pouvoir_granit.jpg",
+    "sha256": "c85dd6e940187eab345651e23f2fdbfea615bc4cce8e33992a27c21bbe7d48e3"
+   }
+  ],
+  "note": "1024 x 1024 (source 2048)"
+ },
+ "persos/pouvoir_magma.webp": {
+  "octets": 18602,
+  "sha256": "8371011d04819ca4005e7e1a877a3cc8f50861721ff7ac9166a38ef5135a5138",
+  "sources": [
+   {
+    "chemin": "Import/pouvoir_magma.jpg",
+    "sha256": "57fd924794530716586c87c6d0be8d555a17c41f10c825f3f6a22a766be1c092"
+   }
+  ],
+  "note": "1024 x 1024 (source 2048)"
+ },
+ "persos/pouvoir_nova.webp": {
+  "octets": 5018,
+  "sha256": "6cfea5abc41766650006a0759854fa23dff6e39556d6f57d06ddf2c816d32f0d",
+  "sources": [
+   {
+    "chemin": "Import/pouvoir_nova.jpg",
+    "sha256": "ce2f99f93d27fba828f02a236654cc9e48029bacd8f6679e4eb3413295430557"
+   }
+  ],
+  "note": "1024 x 1024 (source 2048)"
+ },
+ "persos/pouvoir_volt.webp": {
+  "octets": 13694,
+  "sha256": "0072d3fac3e0be09138221f8eaf82ad4d9d9855e644a6d570d7d82a335a998b3",
+  "sources": [
+   {
+    "chemin": "Import/pouvoir_volt.jpg",
+    "sha256": "7e2134ab6ea187b28e5dcd257ed44ef217064e05bf4ba798288c50bd2c1689c0"
+   }
+  ],
+  "note": "1024 x 1024 (source 2048)"
+ },
+ "sons/ambiance.aac": {
+  "octets": 192560,
+  "sha256": "3fb68207b5464b8a0dd49f4420312e99e8019201e6fcee685fe56486cdf7138b",
+  "sources": [
+   {
+    "chemin": "Import/sons/ambiance.wav",
+    "sha256": "ee8e25c2607b63252ca32f2997685702ba58c2e420fae406490c0e576dee88fd"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 16.00 s (relu : 16.02 s)"
+ },
+ "sons/bip.aac": {
+  "octets": 2074,
+  "sha256": "1cc785785121424a91846acfd9f91f2301997bcf0401d30531d8eb7997aea1c3",
+  "sources": [
+   {
+    "chemin": "Import/sons/bip.wav",
+    "sha256": "e46364aaa565df16a76869f7e991736a9630f9365792da56bf3fdb6d531c29ce"
+   }
+  ],
+  "note": "1 voie(s), 44100 Hz, 0.16 s (relu : 0.16 s)"
+ },
+ "sons/filet.aac": {
+  "octets": 5346,
+  "sha256": "e8226fecf4e2563f2b14082cfa9d6db28a87ad33839952548ff7fc5fb33ce1f4",
+  "sources": [
+   {
+    "chemin": "Import/sons/filet.wav",
+    "sha256": "91dd674e5515c29e3210ea2b9faa22b8f1f402875401dd26c73ec0f5c1ba0b9d"
+   }
+  ],
+  "note": "1 voie(s), 44100 Hz, 0.42 s (relu : 0.44 s)"
+ },
+ "sons/foule_but.aac": {
+  "octets": 72167,
+  "sha256": "1ace0f71e44721a98ec5a94286316e411aa6f6009bdf37fc843d09969b5eee2c",
+  "sources": [
+   {
+    "chemin": "Import/sons/foule_but.wav",
+    "sha256": "8ef6cd5afbdde4ac76349aec3f28987bec0530164e9bde47ea7fca7ca0f5050d"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 6.00 s (relu : 6.01 s)"
+ },
+ "sons/foule_ole.aac": {
+  "octets": 44582,
+  "sha256": "c736fa98f17573b5cf475cd44c0979b77569b78ce1aed451f036b1c526e35457",
+  "sources": [
+   {
+    "chemin": "Import/sons/foule_ole.wav",
+    "sha256": "36bb5028c3668581c964f50c5dc1f3c99c81d12d1e5a7466aea9672098d82334"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 3.70 s (relu : 3.72 s)"
+ },
+ "sons/musique2.aac": {
+  "octets": 591582,
+  "sha256": "eaec7ffb9c6f9d1fb832e85d02ffbc182676a38a7e5309f5d53276b5ec659097",
+  "sources": [
+   {
+    "chemin": "Import/sons/musique2.wav",
+    "sha256": "aa368f7435071d436145140c6a763a030d1307fa4657afd3c237c0cfd19506b4"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 36.92 s (relu : 36.94 s)"
+ },
+ "sons/musique3.aac": {
+  "octets": 584025,
+  "sha256": "b12ae5e0d2af90ecaf3dd068a7a8e8ad00feab216b6e4dc7294662275512859f",
+  "sources": [
+   {
+    "chemin": "Import/sons/musique3.wav",
+    "sha256": "6117b5073cfdb8a9aaac278442a8961075dc3c0cab4f2ec7bcf149ee78409231"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 36.46 s (relu : 36.48 s)"
+ },
+ "sons/musique4.aac": {
+  "octets": 503995,
+  "sha256": "1c28ed10ec8966eae35922922b39e07b53b11611f7e12b1b607818f157c96521",
+  "sources": [
+   {
+    "chemin": "Import/sons/musique4.wav",
+    "sha256": "3b1e100270d10809ac0a62e5470a328ba3f7a9a6b1682e905ac7a3a86dbb4792"
+   }
+  ],
+  "note": "2 voie(s), 44100 Hz, 31.48 s (relu : 31.49 s)"
+ },
+ "sons/sifflet.aac": {
+  "octets": 5851,
+  "sha256": "f59282a11d06ca915f87e011fe86f301f78f985f95b9c5a5ddd0de3848f4224d",
+  "sources": [
+   {
+    "chemin": "Import/sons/sifflet.wav",
+    "sha256": "fb6a99ae3b0487a81646dbee468ed06cb0e5eacf1fbe9ec0c9e4dee95193f9a1"
+   }
+  ],
+  "note": "1 voie(s), 44100 Hz, 0.47 s (relu : 0.49 s)"
+ },
+ "sons/sifflet_fin.aac": {
+  "octets": 23684,
+  "sha256": "60cefc988245305fb58143f04abbcd140b3f6319cb6bca5e275b0ced632a2c8b",
+  "sources": [
+   {
+    "chemin": "Import/sons/sifflet_fin.wav",
+    "sha256": "0d55f60987d233b0036d8497f4d1df40a69e77dfc61e815e936750ada1fc88ff"
+   }
+  ],
+  "note": "1 voie(s), 44100 Hz, 1.97 s (relu : 1.97 s)"
+ },
+ "textures/bete_aigle.webp": {
+  "octets": 104990,
+  "sha256": "79036a47b1c227700bcc5fbe67d79f8397298f0b6a3e5dd0cd90060bdaf1c99c",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aigle.png",
+    "sha256": "0285e65fda7499fa60853ff3f0a7522a4955ad23cf1ac5bf2bff8cb662ac5704"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_aigle_e.webp": {
+  "octets": 70296,
+  "sha256": "9fb2f9398a113b80197f6d240e90d68882f25022b78f595ddb25f87a41e5916c",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aigle_e.png",
+    "sha256": "a94907090b93ab38efd9b4e1b61b474233fbd24beec2d0f046efee49e80b2101"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_aile1.webp": {
+  "octets": 175102,
+  "sha256": "92d83fa6d7855e6e8c451108a783ea318c77bbea15f0da807ee7a6fdc58d4bf9",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aile1.png",
+    "sha256": "c726e900a495bc6962302c45150cc934ef3dff0461ea4e253138e3165603fe17"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_aile1_e.webp": {
+  "octets": 90420,
+  "sha256": "3e75a51154b83b7553315d282983e6f58025de8955fc9a908c8f39ea213bc7f5",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aile1_e.png",
+    "sha256": "22004f2a3a486014497d7b350746ef54b47863582361c223822841681bb05d56"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_aile2.webp": {
+  "octets": 175774,
+  "sha256": "f4255a2dc40341fef0629f7ae5920dbda70d3db91e33595b37eb2470c853e55d",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aile2.png",
+    "sha256": "b56eb18c5217dad60a55a8c626a6535a1253c70845c1141fd24621f056d2c486"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_aile2_e.webp": {
+  "octets": 97984,
+  "sha256": "832360d63ef197627e8c855d3d5fb33ae904c5b4754f940a61b3e93901f2c71c",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_aile2_e.png",
+    "sha256": "87376216cd2005b3459e07300332941a4517e2ea8d812575a629bcdf4e2bdb5b"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rcorps.webp": {
+  "octets": 180388,
+  "sha256": "ecd4c278b8d5a3d6193eb46d5fb947f15df99758ee9c29e18a060dce65b78e19",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rcorps.png",
+    "sha256": "0b4a3260968be60671e473136e738731638c62239f345ee5514c1f962b0331af"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rcorps_e.webp": {
+  "octets": 162838,
+  "sha256": "e23dd81068805d8d6e1debf0499641269ec92b6b686b7f7eb9e778e61026fd25",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rcorps_e.png",
+    "sha256": "b0a271047d36d009aa6d44842803dace42de1bab0cc861699c5e77e3e44bb629"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_requin.webp": {
+  "octets": 175394,
+  "sha256": "19d1262df0deb0238ae0439ea02f5c36faf5a059c154c938f07f22904a44f414",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_requin.png",
+    "sha256": "a97405586209bfba967010017f353b16be52ca7ada59e572ed2cde800ab9d943"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_requin_e.webp": {
+  "octets": 131038,
+  "sha256": "bebae6c33e0fa30e67d5a757a2704054ffe083bc3223d9ddc985f0609678e588",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_requin_e.png",
+    "sha256": "0921415c325d12ba3cf41938b0cca4a1b49d514b2eeb4a8d23962929999687b9"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rpatte.webp": {
+  "octets": 148092,
+  "sha256": "4229ac8c3867442e1d929310c152772b615c9a575643547f87b7ff4ecf242971",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rpatte.png",
+    "sha256": "c2f39608df39f2e9bbb8ec74e79eada36f80fcf8b54b4ca7d168acfc04fea44d"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rpatte_e.webp": {
+  "octets": 140462,
+  "sha256": "b3fb3a4a2837b700db2e37313f6eca5a358ff57b6fc301ef814ca3923b3bb25b",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rpatte_e.png",
+    "sha256": "f9b878937985edd45949b88996ebbb9891a02b1038ada36e91cc1cc703e3a152"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rtete.webp": {
+  "octets": 197250,
+  "sha256": "ea2a264d96d547a5299305a08ce67de7ecb4581630af627f5b1b67a3c882ade0",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rtete.png",
+    "sha256": "c25cfab2cf4ec119fb07d9474ae4d6dce896d94604870acd8418b57533a43f2f"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/bete_rtete_e.webp": {
+  "octets": 162636,
+  "sha256": "b7d7076f030bb1e7c1ffa9632f0c9defe84cf5a3fe1df250d9aa2e7b6af303ad",
+  "sources": [
+   {
+    "chemin": "Import/betes/bete_rtete_e.png",
+    "sha256": "6a76767196ecc2430fbd0b03c54ef4610b93eb09bfbdd6db504a5d3f3328569b"
+   }
+  ],
+  "note": "2048 x 1024"
+ },
+ "textures/dragon_corps.webp": {
+  "octets": 116472,
+  "sha256": "cbc59d6c181796f67709ec445c36b2739c09bf143e15b3eff2cee2c0dfb8cc43",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_corps.png",
+    "sha256": "3904ad15d1d1bb2d00dbb550f561b1998d432c6645ed9c40825474fd105804e6"
+   }
+  ],
+  "note": "1024 x 1024"
+ },
+ "textures/dragon_corps_e.webp": {
+  "octets": 186728,
+  "sha256": "7115ecc18fb396edb93bfb49a99626a24441101c60d248514bca320e7d7bc771",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_corps_e.png",
+    "sha256": "6325fc7bfc3c399fc11ad27b01b148e4007bf17e049c0874d8e500c3f716ae69"
+   }
+  ],
+  "note": "1024 x 1024"
+ },
+ "textures/dragon_patte.webp": {
+  "octets": 29370,
+  "sha256": "17c4370ce2aa3085dbf921cc6d8d2c3a932dba6e8d642694582c141639d2066c",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_patte.png",
+    "sha256": "eea1b4c362236fdc8ee0fc2492b43a27646c841f694f4a67619e2fa4414ef345"
+   }
+  ],
+  "note": "640 x 580, transparence"
+ },
+ "textures/dragon_patte_e.webp": {
+  "octets": 126486,
+  "sha256": "33e455f3c39dcdbb9f8a22f922214f150379dd6bc5da379b328a9076988b492d",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_patte_e.png",
+    "sha256": "259706e176e2cddce3c566407c13c642bec64978a7a501d5c864e0ebf2921a99"
+   }
+  ],
+  "note": "640 x 580"
+ },
+ "textures/dragon_queue.webp": {
+  "octets": 17628,
+  "sha256": "a8c4654cf17a2378d99a578efafa3b6dd49a26737a0258860de3ef40a1b7de2c",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_queue.png",
+    "sha256": "9db492d63bd06d3018fd2517cf0da3e31ca24d8231a71cdad02742a580aceefb"
+   }
+  ],
+  "note": "640 x 440, transparence"
+ },
+ "textures/dragon_queue_e.webp": {
+  "octets": 90972,
+  "sha256": "e234752c0806c496a5f2c49c2b49c498c696dab86cddba2e19da27cfbc552e7b",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_queue_e.png",
+    "sha256": "671069667c10be2b58dcfd49834569ad983672889754618d1e43980c35e107a4"
+   }
+  ],
+  "note": "640 x 440"
+ },
+ "textures/dragon_tete.webp": {
+  "octets": 130014,
+  "sha256": "2383b124a5b26ecacaf597ad1d460e2fd091f35f79e86c43649783baaf2f142d",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_tete.png",
+    "sha256": "3027d8a8909d01512e784910068199632eeac6645e622c136cd3360cd6cab0b6"
+   }
+  ],
+  "note": "1360 x 880, transparence"
+ },
+ "textures/dragon_tete_e.webp": {
+  "octets": 278426,
+  "sha256": "9295d27a02d23f5b7729f656cc786c5fc8b4f619e55aaef14e357592bf55b4fd",
+  "sources": [
+   {
+    "chemin": "Import/dragon/dragon_tete_e.png",
+    "sha256": "d701fc53dd6bc94a1112dde84390314a630fa902756987b3f94950fe5cbd76a2"
+   }
+  ],
+  "note": "1360 x 880"
+ },
+ "textures/elem_galaxie.webp": {
+  "octets": 41146,
+  "sha256": "148e3e8a6abc38638edbeeecb05ef90e8e727e028501916d78c881d4191ec566",
+  "sources": [
+   {
+    "chemin": "Import/elem/elem_galaxie.png",
+    "sha256": "b5cc9bb5ab8d7583c8f6ec23089dfcc838d12b1baefcb74eae6792cf2e267b28"
+   }
+  ],
+  "note": "1024 x 1024"
+ },
+ "textures/elem_roche.webp": {
+  "octets": 105048,
+  "sha256": "1a92fc57630a38da74fe82aaa20317b45aebc0c653b8a3acf29278218ca99858",
+  "sources": [
+   {
+    "chemin": "Import/elem/elem_roche.png",
+    "sha256": "bc33ec0e140c914d3f60ca1f743c600e958791e0807df5149bccb42ca7c8a61a"
+   }
+  ],
+  "note": "1024 x 1024"
+ },
+ "textures/elem_roche_e.webp": {
+  "octets": 96186,
+  "sha256": "fcbd02dccc6c6e03c4a39a9119cce65885cd65525231f0bc6605e009fd7ea49d",
+  "sources": [
+   {
+    "chemin": "Import/elem/elem_roche_e.png",
+    "sha256": "e9850a96493960f62306694273f9fc360de258834a691842ba7566b0a025a1d8"
+   }
+  ],
+  "note": "1024 x 1024"
+ },
+ "textures/elem_vent.webp": {
+  "octets": 32062,
+  "sha256": "66673337f947a66a92a02b1948f7a8805a3b4cca5b6717241ad5c173e3b75b39",
+  "sources": [
+   {
+    "chemin": "Import/elem/elem_vent.png",
+    "sha256": "425f710249c83b177667ce5d985f5443519bf9111671fbeb8fdc0ef0cab4a5b6"
+   }
+  ],
+  "note": "1024 x 256"
+ },
+ "textures/stade_led.webp": {
+  "octets": 22056,
+  "sha256": "0eee912841bfb2812b9b4c6fd6cda7caa7ae5d8f8aa2535d2308231c7bc0da5e",
+  "sources": [
+   {
+    "chemin": "Import/stade/stade_led.png",
+    "sha256": "6f3780f06b9e575d5748624cee9a273163096effbf8ea9e2c7af679d686ea836"
+   }
+  ],
+  "note": "2048 x 128"
+ },
+ "textures/stade_muret.webp": {
+  "octets": 19140,
+  "sha256": "0e439bacba22348ce69099b80669d2b02d895e1ad21f683b6095b329e3bc49b0",
+  "sources": [
+   {
+    "chemin": "Import/stade/stade_muret.png",
+    "sha256": "0f2bf73ba6afaebecc772b1b5084399d90a43fc2e9cbb6411a6104c57c53efc4"
+   }
+  ],
+  "note": "1024 x 128"
+ }
+}

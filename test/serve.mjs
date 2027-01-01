@@ -1,1 +1,0 @@
-import { createServer } from 'node:http'; import { readFileSync } from 'node:fs'; createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end(readFileSync(q.url.startsWith('/solo') ? 'dist/solo.html' : 'dist/index.html')); }).listen(8080);
