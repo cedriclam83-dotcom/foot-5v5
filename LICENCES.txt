@@ -21,6 +21,12 @@ Corps des joueurs et du public
   Modifies : morphologies, tenues, allegement pour le navigateur.
   Texte de la licence : src/classic-assets/LICENCE-corps.txt
 
+Joueurs humains du mode Club
+  Homme : footballeur et animations Mixamo (Adobe), utilisables sans redevance dans un jeu video.
+  Modifies et convertis pour ce jeu ; les fichiers Mixamo d'origine ne sont pas distribues ici
+  et les fichiers du jeu ne doivent pas etre reutilises a part.
+  Femme : Universal Base Characters de Quaternius (CC0 1.0).
+
 Modeles, textures et illustrations propres a FootUE
   (dragon, betes, elements, stade, tenues, images de menu)
   Ressources du projet de l'auteur, qui a demande leur mise en ligne le 2 janvier 2027.

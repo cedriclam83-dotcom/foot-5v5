@@ -1,0 +1,8 @@
+globalThis.window=globalThis;globalThis.document={createElementNS:()=>({addEventListener(){},removeEventListener(){},set src(v){}}),createElement:()=>({})};
+import {readFileSync,writeFileSync} from 'node:fs';const R='/home/user/foot-maitre/node_modules/three/';const T=await import(R+'build/three.module.js');const {FBXLoader}=await import(R+'examples/jsm/loaders/FBXLoader.js');
+console.warn=()=>{};const b=readFileSync('/mnt/project-files/Goalkeeper Sidestep.fbx'),o=new FBXLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'');const out={os:{},m:{}},nu=n=>n.replace(/^mixamorig\d*:?/,'');
+o.traverse(x=>{if(!x.isSkinnedMesh)return;const g=x.geometry,a=g.attributes,n=a.position.count;x.skeleton.bones.forEach((k,i)=>{out.os[nu(k.name)]??=new T.Vector3().setFromMatrixPosition(x.skeleton.boneInverses[i].clone().invert()).toArray()});
+const V=new T.Vector3(),p=[],no=[];const M=x.bindMatrix,N=new T.Matrix3().getNormalMatrix(M);for(let i=0;i<n;i++){V.fromBufferAttribute(a.position,i).applyMatrix4(M);p.push(...V.toArray().map(v=>+v.toFixed(4)));V.fromBufferAttribute(a.normal,i).applyMatrix3(N).normalize();no.push(...V.toArray().map(v=>+v.toFixed(3)));}
+out.m[x.name]={p,n:no,u:Array.from(a.uv.array,v=>+v.toFixed(5)),j:Array.from(a.skinIndex.array),w:Array.from(a.skinWeight.array,v=>+v.toFixed(4)),b:x.skeleton.bones.map(k=>nu(k.name))};
+const B=new T.Box3().setFromArray(p);console.log(x.name,n/3,B.min.toArray().map(v=>v.toFixed(1)).join(),B.max.toArray().map(v=>v.toFixed(1)).join());});
+writeFileSync('/tmp/h/h.json',JSON.stringify(out));for(const k in out.os)if(!/Index[234]|Middle|Ring|Pinky/.test(k))console.log(k,out.os[k].map(v=>v.toFixed(1)).join());

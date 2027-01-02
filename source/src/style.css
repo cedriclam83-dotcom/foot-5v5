@@ -147,3 +147,9 @@ table{border-collapse:collapse;width:100%}td,th{padding:5px 12px 5px 0;text-alig
 @media(min-width:1101px){#ui>main>.tus:not(.em):not(.duo):has(>:nth-child(6))>.tu.tu{grid-column:span 2;aspect-ratio:16/10}}
 @media(max-width:1100px){#ui>main>.prof.clu{grid-template-columns:1fr 1.35fr}}
 @media(max-width:740px){#ui>main>.prof.clu,#ui>main>.prof.clu.cr{grid-template-columns:1fr}.rgs{grid-template-columns:1fr 1fr}#score .t0,#score .t1{max-width:92px;line-height:34px}}
+
+/* ---- Apparence du pro ---- */
+#ui>main>.prof.ap3{grid-template-columns:minmax(0,1fr);width:min(470px,52%);margin-inline:0 auto;max-width:none}#ui>main:has(>.ap3)>h2{text-align:left;margin-inline:0}#ui>main>.panel.ap3{width:min(560px,62%);margin-inline:0 auto}
+.ap3 .rgl{display:grid;gap:3px}.ap3 .rgl .b{min-height:min(36px,3.75vh);padding-block:0;width:100%}.ap3 section>.go{margin-top:6px;width:100%}
+.b.coul small::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.45em;vertical-align:-.12em;border-radius:50%;background:var(--c);border:2px solid #fff}
+@media(max-width:900px){#ui>main>.prof.ap3,#ui>main>.panel.ap3{width:100%;margin-top:34vh}}

@@ -34,7 +34,7 @@ export const modele = n => une(n + '|geo', async () => {
   }
   note(n, { triangles: tris, pieces: Object.keys(M).length }); return R;
 });
-export const squelette = () => une('squelette', async () => { const [a, b, c] = await Promise.all([octets('gestes.geo'), octets('courses.geo'), octets('modeles/squelette.json')]), G = await litGestes(a), C = await litGestes(b), S = new Squelette(JSON.parse(new TextDecoder().decode(c)), G, C); note('gestes.geo', { gestes: Object.keys(G.g).length }); note('courses.geo', { gestes: Object.keys(C.g).length }); note('modeles/squelette.json', { os: S.n }); return S; });
+export const squelette = () => une('squelette', async () => { const [a, b, c, d] = await Promise.all([octets('gestes.geo'), octets('courses.geo'), octets('modeles/squelette.json'), octets('mixamo.geo')]), G = await litGestes(a), C = await litGestes(b), X = await litGestes(d), S = new Squelette(JSON.parse(new TextDecoder().decode(c)), G, C, X); note('mixamo.geo', { gestes: Object.keys(X.g).length }); note('gestes.geo', { gestes: Object.keys(G.g).length }); note('courses.geo', { gestes: Object.keys(C.g).length }); note('modeles/squelette.json', { os: S.n }); return S; });
 // Une ressource ne compte comme « utilisée » que si elle a été posée dans la scène et dessinée.
 export const utilise = n => { const j = journal.get(n); if (j && !j.rendu) j.rendu = Math.round(performance.now()); };
 

@@ -9,7 +9,7 @@ export async function litModele(octets) {
   for (const [k, e] of Object.entries(H)) {
     const L = lecteur(b, d + e.o), P = [0, 1, 2].map(() => cumul(L(Uint16Array, e.n))), N = [0, 1, 2].map(() => cumul(L(Int8Array, e.n))), U = [0, 1].map(() => cumul(L(Uint16Array, e.n))), index = cumul(L(e.large ? Uint32Array : Uint16Array, e.t)), p = new Float32Array(e.n * 3), n = new Float32Array(e.n * 3), u = new Float32Array(e.n * 2), r = R[k] = { p, n, u, index };
     for (let i = 0; i < e.n; i++) { for (let a = 0; a < 3; a++) { p[i * 3 + a] = e.min[a] + P[a][i] / 65535 * e.ext[a]; n[i * 3 + a] = N[a][i] / 127; } for (let a = 0; a < 2; a++) u[i * 2 + a] = e.umin[a] + U[a][i] / 65535 * e.uext[a]; }
-    if (e.os) { const W = cumul(L(Uint16Array, e.n)), C = (e.poids || Object.values(H).find(x => x.poids).poids); r.si = new Uint8Array(e.n * 4); r.sw = new Uint8Array(e.n * 4); for (let i = 0; i < e.n; i++) { const c = C[W[i]]; let t = 0; for (let j = 0; j < c.length; j += 2) t += c[j + 1]; for (let j = 0; j < c.length; j += 2) { r.si[i * 4 + j / 2] = c[j]; r.sw[i * 4 + j / 2] = Math.round(c[j + 1] / t * 255); } } }
+    if (e.os) { const W = cumul(L(Uint16Array, e.n)), C = (e.poids || Object.values(H).find(x => x.poids).poids); r.si = new Uint8Array(e.n * 4); r.sw = new Uint8Array(e.n * 4); for (let i = 0; i < e.n; i++) { const c = C[W[i]]; let t = 0; for (let j = 0; j < c.length; j += 2) t += c[j + 1]; let u = 0, v = 0; for (let j = 0; j < c.length; j += 2) { u += c[j + 1]; const k = Math.round(u / t * 255); r.si[i * 4 + j / 2] = c[j]; r.sw[i * 4 + j / 2] = k - v; v = k; } /* total exact : 255, sinon le sommet saute de 6 mm */ } }
   }
   return R;
 }
