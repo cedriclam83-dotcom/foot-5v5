@@ -25,7 +25,7 @@ function poll() {
 export const padName = i => (xbox ? ['A', 'B', 'X', 'Y'] : ['Croix', 'Rond', 'Carré', 'Triangle'])[i];
 // À appeler à chaque image, menu ouvert ou non.
 export function pollMenu(now) {
-  const { b, a } = poll(), P = i => b[i] > 0.4, [x, y] = a, S = { ok: P(0), back: P(1), square: P(2), start: P(9), cam: P(8), prev: P(4), next: P(5), up: P(12) || y < -0.55 && Math.abs(y) > Math.abs(x), down: P(13) || y > 0.55 && Math.abs(y) > Math.abs(x), left: P(14) || x < -0.55 && Math.abs(x) >= Math.abs(y), right: P(15) || x > 0.55 && Math.abs(x) >= Math.abs(y) };
+  const { b, a } = poll(), P = i => b[i] > 0.4, [x, y] = a, S = { ok: P(0), back: P(1), square: P(2), start: P(9), cam: P(8), prev: P(4), next: P(5), g2: P(6), d2: P(7), up: P(12) || y < -0.55 && Math.abs(y) > Math.abs(x), down: P(13) || y > 0.55 && Math.abs(y) > Math.abs(x), left: P(14) || x < -0.55 && Math.abs(x) >= Math.abs(y), right: P(15) || x > 0.55 && Math.abs(x) >= Math.abs(y) };
   for (const n in S) { if (!S[n]) { menuHeld[n] = 0; continue; } const dir = 'updownleftright'.includes(n); if (!menuHeld[n]) { menuHeld[n] = now + 380; padMenu.on?.(n); } else if (dir && now > menuHeld[n]) { menuHeld[n] = now + 120; padMenu.on?.(n); } }
 }
 let block = false; export const blockPad = () => { block = true; }; // le bouton qui valide un menu ne doit pas aussi jouer
